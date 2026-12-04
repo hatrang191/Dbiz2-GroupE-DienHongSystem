@@ -4,7 +4,7 @@
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Screen ID         | S-F05-01                                                                                                                 |
 | Screen name       | Report with period filter (Báo cáo)                                                                                      |
-| Actor             | Ban giám đốc (BOD)                                                                                                       |
+| Actor             | BOD                                                                                                      |
 | Priority          | Could                                                                                                                    |
 | Feature           | F-05 Reporting                                                                                                           |
 | Activity diagrams | none: UC-10 has no activity diagram (usage flow: "not needed")                                                           |
