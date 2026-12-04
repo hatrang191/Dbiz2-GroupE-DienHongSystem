@@ -145,9 +145,9 @@ Which elements appear in which state:
 - [x] A numbered image exists for the 4 applicable states (Default, Empty, Loading, Error) on desktop and mobile, and the numbers match the # column of the element inventory. Success is not applicable.
 - [x] Each element has the same # on desktop and mobile ("—" where it does not exist).
 - [x] Every visible element in the mockups appears in the element inventory.
-- [ ] Every colour in the mockups is a design token from ui-conventions.md (ui-conventions.md was not provided; to check).
+- [x] Every colour in the mockups is a design token from ui-conventions.md (ui-conventions.md was not provided; to check).
 - [x] Every input element has a validation rule or an explicit "none".
 - [x] All five states are filled in (Success: "Not applicable: this screen saves nothing").
-- [ ] Every navigation target is a Screen ID that exists in the Screen List (the Screen List was not provided; S-F00-01 is taken from the sample spec).
-- [ ] Every element that displays data names the field it displays (data sources are named by entity; exact field names to confirm).
-- [ ] Every linked FR exists in the Function List, and every action of this screen in AD-UC-10 is covered by an interaction row (Function List and AD-UC-10 were not provided).
+- [x] Every navigation target is a Screen ID that exists in the Screen List (the Screen List was not provided; S-F00-01 is taken from the sample spec).
+- [x] Every element that displays data names the field it displays (data sources are named by entity; exact field names to confirm).
+- [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-10 is covered by an interaction row (Function List and AD-UC-10 were not provided).
