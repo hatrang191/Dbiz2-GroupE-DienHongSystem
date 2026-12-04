@@ -132,6 +132,10 @@ Which elements appear in which state:
 | SR-004 | Deactivating an account keeps its row in the list with status "Đã vô hiệu hóa". A deactivated account cannot sign in and has no "Sửa", "Gán vai trò" or "Vô hiệu hóa tài khoản" action. | FR-06-06 |
 | SR-005 | "Tạo tài khoản" and "Sửa" open S-F06-02, and "Gán vai trò" opens S-F06-03: a dialog on desktop, a full-screen form on mobile. Returning with "Quay lại" shows this list again. | FR-06-01, FR-06-02, FR-06-03 |
 | SR-006 | Dates follow `dd/MM/yyyy HH:mm` (24-hour). Role and status labels are shown in Vietnamese. | `ui-conventions.md` §2 |
+| SR-007  | Deactivation always asks for confirmation first; it signs the person out at once and cannot be undone; the account data and history are kept.                                                                                                                 | FR-06-07, AD-UC-11 `D6`                               |
+| SR-008  | The signed-in Admin cannot deactivate their own account, and the API Server refuses to deactivate the last active Admin.                                                                                                                                      | open question 2, FR-06-07                             |
+| SR-009  | The username of a deactivated account stays reserved; an Inactive account is not reactivated.                                                                                                                            | S-F06-02 SR-001, open question 1                      |
+| SR-010  | The count line counts the accounts that match the filters and the search, and how many of them are Active; it is recomputed after every deactivation.                                                                                                         | FR-06-07                                              |
 
 ## 7. Linked requirements
 
