@@ -11,19 +11,24 @@ Decisions are recorded as ADRs in [`adr/`](adr/).
 
 ## 1. System requirements
 
-| ID | System requirement | From |
+| ID | System requirement | From StR (CVCA) | From UC |
 |---|---|---|
-| SyR-01 | The system shall let the Receptionist create a resident profile and update resident information. | UC-01, UC-02 |
-| SyR-02 | The system shall let a Nurse view a resident's profile and condition history. | UC-03, UC-04 |
-| SyR-03 | The system shall let a Nurse record a resident's condition. | UC-05 |
-| SyR-04 | The system shall receive abnormal events from the radar (its built-in AI decides what is abnormal), create an alert and notify the Nurse. | UC-06 |
-| SyR-05 | The system shall notify the Nurse again when an alert is not acknowledged within 1 minute, and shall record a failure when it is still not acknowledged after the 3rd notice. | UC-06 |
-| SyR-06 | The system shall send the Residents' Family one notice when an alert is dangerous and one more when the alert is closed, only if the first notice was sent. | UC-07 |
-| SyR-07 | The system shall let the Residents' Family view the current condition of their resident. | UC-08 |
-| SyR-08 | The system shall let the Residents' Family and the Nurses exchange messages. | UC-09 |
-| SyR-09 | The system shall let the BOD view reports. | UC-10 |
+| SyR-01 | The system shall let the Receptionist create a resident profile and update resident information. |  StR-08 | UC-01, UC-02 |
+| SyR-02 | The system shall let a Nurse view a resident's profile and condition history. |  StR-01, StR-04 | UC-03, UC-04 |
+| SyR-03 | The system shall let a Nurse record a resident's condition. |  StR-03 |  UC-05 |
+| SyR-04 | The system shall receive abnormal events from the radar (its built-in AI decides what is abnormal), create an alert and notify the Nurse. | StR-01, StR-02 | UC-06 |
+| SyR-05 | The system shall notify the Nurse again when an alert is not acknowledged within 1 minute, and shall record a failure when it is still not acknowledged after the 3rd notice. |  StR-02 | UC-06 |
+| SyR-06 | The system shall send the Residents' Family one notice when an alert is dangerous and one more when the alert is closed, only if the first notice was sent. |  StR-06 | UC-07 |
+| SyR-07 | The system shall let the Residents' Family view the current condition of their resident. |  StR-05 | UC-08 |
+| SyR-08 | The system shall let the Residents' Family and the Nurses exchange messages. |  StR-07 | UC-09 |
+| SyR-09 | The system shall let the BOD view reports. | StR-09 | UC-10 |
 | SyR-10 | The system shall let the Admin set up accounts and assign role-based permissions. | UC-11, UC-12 |
 | SyR-11 | The system shall let the Admin monitor the radar status and view access and action logs. | UC-13, UC-14 |
+
+Every stakeholder requirement StR-01 to StR-09 is covered by at least one system requirement.
+SyR-10 and SyR-11 come from the Admin flow `ADM -> DH` of the CVCA, which has no stakeholder
+requirement of its own: they are supporting requirements that let the other requirements work
+(role-based access for every user, radar status and logs for the alerts).
 
 The detailed, testable version of each requirement is an EARS row in
 [W1](../function-list/w1-function-list.md).
