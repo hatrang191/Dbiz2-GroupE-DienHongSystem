@@ -145,7 +145,7 @@ Which elements appear in which state:
 
 ## Completion checklist
 
-- [x] Mockups are separate cropped image files named with the Screen ID, for both layouts (mobile images still to be provided: Open question 1).
+- [x] Mockups are separate cropped image files named with the Screen ID, for both layouts.
 - [x] A numbered image exists for all 5 states on desktop and mobile, and the numbers match the # column of the element inventory.
 - [x] Each element has the same # on desktop and mobile ("—" where it does not exist).
 - [x] Every visible element in the mockups appears in the element inventory.
