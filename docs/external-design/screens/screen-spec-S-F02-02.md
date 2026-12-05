@@ -29,7 +29,7 @@
 
 | Default, numbered | Error, numbered |
 |---|---|
-| ![S-F02-02 desktop default numbered](img/S-F02-02-desktop-numbered.jpg) | ![S-F02-02 desktop error numbered](img/S-F02-02-desktop-error-numbered.jpg) |
+| ![S-F02-02-desktop-default-numbered](img/S-F02-02-desktop-numbered.jpg) | ![S-F02-02-desktop-error-numbered](img/S-F02-02-desktop-error-numbered.jpg) |
 
 | Empty, numbered | Loading, numbered |
 |---|---|
