@@ -73,7 +73,7 @@ the API Server checks the session token and the role-based permission on every r
 
 | Use case | Sequence diagram | Status |
 |---|---|---|
-| UC-01 Create new resident profile | [SD-UC-01](docs/use-case/SD-UC-01.md) | Done |
+| UC-01 Create new resident profile | [SD-UC-01](docs/use-case/sd-uc-01.md) | Done |
 | UC-02 Update resident information | [SD-UC-02](docs/use-case/SD-UC-02.md) | Done |
 | UC-03 View resident's profile | [SD-UC-03](docs/use-case/SD-UC-03.md) | Done |
 | UC-04 View condition history | [SD-UC-04](docs/use-case/SD-UC-04.md) | Done |
