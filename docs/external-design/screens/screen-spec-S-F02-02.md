@@ -33,11 +33,11 @@
 
 | Empty, numbered | Loading, numbered |
 |---|---|
-| ![S-F02-02 desktop empty numbered](img/S-F02-02-desktop-empty-numbered.jpg) | ![S-F02-02 desktop loading numbered](img/S-F02-02-desktop-loading-numbered.jpg) |
+| ![S-F02-02 desktop empty numbered](img/S-F02-02-desktop-empty-numbered.png) | ![S-F02-02 desktop loading numbered](img/S-F02-02-desktop-loading-numbered.png) |
 
 | Success, numbered |
 |---|
-| ![S-F02-02 desktop success numbered](img/S-F02-02-desktop-success-numbered.jpg) |
+| ![S-F02-02 desktop success numbered](img/S-F02-02-desktop-success-numbered.png) |
 
 ### 2.2 Mobile (`430x932px`)
 
