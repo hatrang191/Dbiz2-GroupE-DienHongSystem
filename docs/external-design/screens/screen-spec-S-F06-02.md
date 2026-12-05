@@ -7,11 +7,11 @@
 | Actor | Admin |
 | Priority | Must |
 | Feature | F-06 Administration |
-| Activity diagrams | AD-UC-11 (set up account) |
+| Activity diagrams | AD-UC-11 (actions: "Provide account information and, for a family account, the resident or residents to link"; "Adjust account information"; "Select an active account and provide the changes") |
 | Layouts | Desktop (`768px` and wider, drawn at 1280px, exported 1x) and Mobile (`360–767px`, drawn at 360px, exported 3x = 1080px) |
 | Mockup images | Section 2 (5 states × 2 layouts, each with a numbered version) |
 | Figma frame | not used (drawn as an HTML wireframe) |
-| Status | Draft |
+| Status | Done |
 
 ## 1. Purpose
 
@@ -53,11 +53,11 @@ All colours, fonts and corners come from the design tokens in [ui-conventions.md
 | 2 | Title | Dialog title row: "Tạo tài khoản" (create) or "Sửa tài khoản: [full name]" (edit) | App bar title, same text | Static text; in edit mode the account's full name | Yes | none |
 | 3 | Required note | Line "* bắt buộc" at the top of the form | Same line at the top of the form | Static text. The `*` is `colour/text-primary`, never red | Yes | none |
 | 4 | Họ và tên | Label "Họ và tên *" and a text field (44px), placeholder "Nhập họ và tên" | Same, full width | `User Account & Role`.full_name | Yes | Must not be empty |
-| 5 | Tên đăng nhập | Label "Tên đăng nhập *" and a text field, placeholder "Nhập tên đăng nhập". Edit mode: read-only, with the hint "The username cannot be changed." | Same, full width | `User Account & Role`.username | Yes | Must not be empty ("Enter the username."). Must not already be used by another account (message in #15: "Tên đăng nhập này đã được dùng. Chọn tên khác.") |
-| 6 | Số điện thoại | Label "Số điện thoại" (no `*`) and a text field, placeholder "0000.000.000" | Same, full width | `User Account & Role`.phone | No | If filled: 10 digits in groups 4.3.3 with dots, e.g. "0912.345.678" ("Enter a 10-digit phone number.") |
-| 7 | Mật khẩu | Label "Mật khẩu *" and a masked text field, placeholder "Nhập mật khẩu". Edit mode: label "Mật khẩu mới" | Same, full width | Password of the account (never shown after saving) | Yes (create) | Must not be empty ("Enter the password.") |
+| 5 | Tên đăng nhập | Label "Tên đăng nhập *" and a text field, placeholder "Nhập tên đăng nhập" (Enter the username.). Edit mode: read-only, with the hint "Không đổi được tên đăng nhập." (The username cannot be changed.) | Same, full width | `User Account & Role`.username | Yes | Must not be empty ("Nhập tên đăng nhập."). Must not already be used by another account (message in #15: "Tên đăng nhập này đã được dùng. Chọn tên khác.") |
+| 6 | Số điện thoại | Label "Số điện thoại" (no `*`) and a text field, placeholder "0000.000.000" | Same, full width | `User Account & Role`.phone | No | If filled: 10 digits in groups 4.3.3 with dots, e.g. "0912.345.678" ("Nhập số điện thoại gồm 10 chữ số.") |
+| 7 | Mật khẩu | Label "Mật khẩu *" and a masked text field, placeholder "Nhập mật khẩu" (Enter the password.). Edit mode: label "Mật khẩu mới" | Same, full width | Password of the account (never shown after saving) | Yes (create) | Must not be empty ("Nhập mật khẩu.") |
 | 8 | Show password | Icon button at the right end of #7; toggles "Hiện mật khẩu" / "Ẩn mật khẩu" | Same | Static control | Yes | none |
-| 9 | Vai trò | Label "Vai trò *" and a drop-down, placeholder "Chọn vai trò". Edit mode: read-only, with the hint "Change the role on the Assign role screen." | Same, full width | `User Account & Role`.role. Options: Admin, Ban giám đốc, Điều dưỡng, Lễ tân, Người nhà | Yes | A role must be chosen ("Choose a role.") |
+| 9 | Vai trò | Label "Vai trò *" and a drop-down, placeholder "Chọn vai trò" (Choose a role.). Edit mode: read-only, with the hint "Đổi vai trò ở màn hình Gán vai trò." (Change the role on the Assign role screen.) | Same, full width | `User Account & Role`.role. Options: Admin, Ban giám đốc, Điều dưỡng, Lễ tân, Người nhà | Yes | A role must be chosen ("Chọn vai trò.") |
 | 10 | Linked residents label | Label "Người cao tuổi được liên kết *", shown only when #9 is "Người nhà" | Same | Static text | Yes (for Người nhà) | none |
 | 11 | Resident search | Text field, placeholder "Tìm theo tên hoặc mã NCT". Choosing a result adds a chip (#12) | Same, full width | Matches resident full name and Resident ID | Yes (for Người nhà) | At least one resident must be linked (message in #15: "Chọn ít nhất một người cao tuổi cho tài khoản người nhà.") |
 | 12 | Resident chip | One chip per linked resident: "Nguyễn Văn An · Phòng 204" (full name · room) | Same | Linked resident (full name, room) | No | none |
@@ -105,13 +105,13 @@ Which elements appear in which state:
 
 | Rule ID | Rule                                                                                                                                                                                                                                  | Source                                 |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| SR-001  | The API Server verifies the session token and role permissions before showing or saving account data; only the Admin role can use this screen. Unauthorized requests go back to the role's home screen with an access-denied message. | BR-06-01, FR-06-03                     |
+| SR-001  | The API Server verifies the session token and role permissions before showing or saving account data; only the Admin role can use this screen. Unauthorized requests go back to the role's home screen with an access-denied message. | BR-13, FR-06-03                     |
 | SR-002  | The username must be unique. When another account already has it, the account is not saved and #15 appears under #5.                                                                                                                  | FR-06-04                               |
 | SR-003  | An account with the role "Người nhà" must be linked to at least one resident. Without one, the account is not saved and #15 appears under #11. #10–#12 are shown only for this role.                                                  | FR-06-04                               |
 | SR-004  | Full name, username, password and role are required. The phone number is optional, but when it is filled it has 10 digits. Each failed field shows its own message in #15.                                                            | FR-06-04                               |
 | SR-005  | In edit mode the username cannot be changed and the role is changed on S-F06-03, not here. Both fields are read-only and show a hint.                                                                                                 | FR-06-06                               |
 | SR-006  | Closing the screen with Esc, `[x]`, Back or "Hủy" while the form has unsaved changes first asks "Close without saving?".                                                                                                              | `ui-conventions.md` §3.3, §5           |
-| SR-007  | Account changes are traced in the Logs (S-F06-05), not on this screen.                                                                                                                                                                | `ui-conventions.md` §3.3               |
+| SR-007  | Account changes are traced in the Logs (S-F06-05), not on this screen.                                                                                                                                                                | `ui-conventions.md` §3.3, FR-06-08               |
 | SR-008  | Phone numbers follow 4.3.3 with dots (0912.345.678). Residents are shown as full name · room ("Nguyễn Văn An · Phòng 204").                                                                                                           | `ui-conventions.md` §2                 |
 | SR-009  | When saving fails because of the network, nothing is saved and the form keeps what was entered.                                                                                                                                       | ui-conventions §5                      |
 | SR-010  | Errors are shown by text and icon as well as colour (colour/warning, never colour/error, which is for resident alerts).                                                                                                               | ui-conventions §4, §6 (WCAG 2.2 1.4.1) |
@@ -120,9 +120,9 @@ Which elements appear in which state:
 
 | FR ID    | What this screen does for it                                                                                                                                                     |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-06-01 | "Tạo tài khoản" starts the creation of an account (S-F06-02)                                                                                                                     |
+| FR-06-01 | Creates the account and confirms it with a toast                                                                                                                     |
 | FR-06-03 | Only the Admin reaches this screen; any other user gets the access-denied message                                                                                                |
-| FR-06-04 | Creates an account with full name, username, phone, password and role; checks that the username is unique and that a family account has a linked resident; confirms with a toast |
+| FR-06-04 | Checks that the username is unique, that required fields are filled and that a family account has a linked resident |
 | FR-06-05 | Links a family account to the selected residents                                                                                                                                 |
 | FR-06-06 | Edits an account (username and role read-only) and confirms the saved account                                                                                                    |
 
