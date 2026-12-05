@@ -21,6 +21,8 @@
 
 ## 2. Mockup
 
+![S-F03-01 Desktop Default](img/S-F03-01-desktop.png)
+
 ### 2.1 Desktop (`1440x900px`)
 
 **Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. Elements `#10` and `#11` (Alert table and row actions) appear in the Default (`S-F03-01-desktop-numbered.jpg`) and Success (`S-F03-01-desktop-success-numbered.jpg`) states, while element `#9` (Message area) replaces the table in the Empty (`S-F03-01-desktop-empty-numbered.jpg`) and Error (`S-F03-01-desktop-error-numbered.jpg`) states. Element `#12` (Confirmation toast) appears in the Success state (`S-F03-01-desktop-success-numbered.jpg`).
