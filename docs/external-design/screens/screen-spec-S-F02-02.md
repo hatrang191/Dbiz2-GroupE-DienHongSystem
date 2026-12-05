@@ -25,7 +25,7 @@
 
 ![S-F02-02 Desktop Default](img/S-F02-02-desktop.png)
 
-**Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. The top warning banner and inline field error appear in the error state (`S-F02-02-desktop-error-numbered.jpg`), the empty-state info banner `#6` appears in `S-F02-02-desktop-empty-numbered.jpg`, and the confirmation toast `#10` appears in `S-F02-02-desktop-success-numbered.jpg`.
+**Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. The top warning banner and inline field error appear in the error state (`S-F02-02-desktop-error-numbered.png`), the empty-state info banner `#6` appears in `S-F02-02-desktop-empty-numbered.png`, and the confirmation toast `#10` appears in `S-F02-02-desktop-success-numbered.png`.
 
 | Default, numbered | Error, numbered |
 |---|---|
@@ -61,11 +61,11 @@
 
 | State | Desktop image | Mobile image | Notes |
 | ----- | ----- | ----- | ----- |
-| Default | `img/S-F02-02-desktop.png` (`-numbered.jpg`) | `img/S-F02-02-mobile.png` (`-numbered.png`) | Pre-filled with "Ổn định" and prior history cards |
-| Empty | `img/S-F02-02-desktop-empty.png` (`-numbered.jpg`) | `img/S-F02-02-mobile-empty.png` (`-numbered.png`) | Resident has no prior condition records in the history pane/card |
-| Loading | `img/S-F02-02-desktop-loading.png` (`-numbered.jpg`) | `img/S-F02-02-mobile-loading.png` (`-numbered.png`) | Skeleton placeholders shown while fetching data |
-| Error | `img/S-F02-02-desktop-error.png` (`-numbered.jpg`) | `img/S-F02-02-mobile-error.png` (`-numbered.png`) | Validation error when condition input is empty (FR-02-01) |
-| Success | `img/S-F02-02-desktop-success.png` (`-numbered.jpg`) | `img/S-F02-02-mobile-success.png` (`-numbered.png`) | Appends new record and displays confirmation toast |
+| Default | `img/S-F02-02-desktop.png` (`-numbered.png`) | `img/S-F02-02-mobile.png` (`-numbered.png`) | Pre-filled with "Ổn định" and prior history cards |
+| Empty | `img/S-F02-02-desktop-empty.png` (`-numbered.png`) | `img/S-F02-02-mobile-empty.png` (`-numbered.png`) | Resident has no prior condition records in the history pane/card |
+| Loading | `img/S-F02-02-desktop-loading.png` (`-numbered.png`) | `img/S-F02-02-mobile-loading.png` (`-numbered.png`) | Skeleton placeholders shown while fetching data |
+| Error | `img/S-F02-02-desktop-error.png` (`-numbered.png`) | `img/S-F02-02-mobile-error.png` (`-numbered.png`) | Validation error when condition input is empty (FR-02-01) |
+| Success | `img/S-F02-02-desktop-success.png` (`-numbered.png`) | `img/S-F02-02-mobile-success.png` (`-numbered.png`) | Appends new record and displays confirmation toast |
 
 All colours, fonts and corners come from the design tokens in
 [ui-conventions.md](../ui-conventions.md#7-design-tokens).
