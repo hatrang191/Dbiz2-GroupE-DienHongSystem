@@ -41,7 +41,7 @@ Plain (un-numbered) images:
 | Error | `img/S-F05-01-desktop-error.png` | `img/S-F05-01-mobile-error.png` |
 | Success | Not applicable: this screen saves nothing | Not applicable: this screen saves nothing |
 
-Error images show the period validation error (end date before start date). No network or load-failure state is drawn (see Open question 4).
+Error images show the period validation error (end date before start date). No network or load-failure state is drawn (see Open question 2).
 
 All colours, fonts and corners come from the design tokens in [ui-conventions.md](../ui-conventions.md#7-design-tokens).
 
@@ -72,7 +72,7 @@ Which elements appear in which state:
 |---|---|
 | Default | 1–12 (desktop), 3 and 6–12 (mobile) |
 | Empty | Default + 14. Figures show "0 cảnh báo" (#10), "–" (#11), "0 cảnh báo" (#12) |
-| Loading | 1–9 (desktop), 3 and 6–9 (mobile). #9 shows "Đang tải kỳ: …"; #10–#12 are placeholders |
+| Loading | 1–12 (desktop), 3 and 6–12 (mobile). #9 shows "Đang tải kỳ: …"; #10–#12 are placeholders |
 | Error | 1–8 and 13 (desktop), 3, 6–8 and 13 (mobile). #9–#12 are not shown |
 | Success | Not applicable: this screen saves nothing |
 
@@ -95,7 +95,7 @@ Which elements appear in which state:
 | 1 | Menu button (`[=]`) in top bar | Desktop | click | Collapses sidebar from 240px (icons + labels) to 64px (icons only), or expands it back | stays |
 | 3 | Account menu (top right) | Desktop | click | Opens dropdown with Sign out | S-F00-01 (on Sign out) |
 | 3 | Account button (app bar) | Mobile | tap | Opens the account menu with Sign out | S-F00-01 (on Sign out) |
-| 4 | Sidebar menu items | Desktop | click | Opens the selected destination from the BOD menu | See Open question 3 |
+| 4 | Sidebar menu items | Desktop | click | Opens the selected destination from the BOD menu | See Open question 1 |
 | 8 | Kỳ báo cáo (period field) | Both | click / tap | Opens the date-range picker to choose start and end dates | stays |
 | 8 | Kỳ báo cáo (period field) | Both | choose a valid period | Loading → shows #9 and figures (Default), or #14 when there is no alert (Empty) | stays |
 | 8 | Kỳ báo cáo (period field) | Both | choose a period whose end date is before the start date | Shows #13 under the field and does not load a report (Error). Choosing a valid period again clears #13 and starts Loading | stays |
@@ -133,7 +133,7 @@ Which elements appear in which state:
 
 | #   | Question                                                                                                                                                                                     | Blocking? | Status                                                                                                                                           |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | [NEEDS CLARIFICATION: What are the BOD sidebar items and their Screen IDs?]                                                                                                                  | No        | Open. Default: sidebar items are listed as "BOD menu" until the Screen List is checked.                                                          |
+| 1   | [NEEDS CLARIFICATION: What are the BOD sidebar items and their Screen IDs?]                                                                                                                  | No        | Closed. ui-conventions §3.4: the BOD menu has one item, Báo cáo (S-F05-01).                                                          |
 | 2   | [NEEDS CLARIFICATION: What should the screen show when the report cannot be loaded (network or server failure)? No such state is drawn.]                                                     | No        | Open. Default: not covered by this spec; only the invalid-period error is specified.                                                             |
 | 3   | [NEEDS CLARIFICATION: What period is chosen when the screen is first opened, are future dates allowed, and does the report load as soon as both dates are valid (no Apply button is drawn)?] | No        | Open. Default: the report loads as soon as a valid period is chosen; the initial period and the future-date rule follow FR-05-01 once confirmed. |
 
@@ -150,4 +150,4 @@ Which elements appear in which state:
 - [x] All five states are filled in (Success: "Not applicable: this screen saves nothing").
 - [x] Every navigation target is a Screen ID that exists in the Screen List 
 - [x] Every element that displays data names the field it displays 
-- [x] Every linked FR exists in the Function List, and every action of this screen in AD-UC-10 is covered by an interaction row 
+- [x] Every linked FR exists in the Function List, and UC-10 has no activity diagram, so there are no AD actions to cover.
