@@ -23,21 +23,25 @@
 
 ### 2.1 Desktop (`1440x900px`)
 
+![S-F04-01 Desktop Default](img/S-F04-01-desktop.png)
+
 **Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. Elements `#1`–`#9` match across all 5 Desktop states (`S-F04-01-desktop-*-numbered.jpg`), while element `#10` (Confirmation toast) appears in the Success state (`S-F04-01-desktop-success-numbered.jpg`).
 
 | Default, numbered | Error, numbered |
 | ----- | ----- |
-| ![S-F04-01 desktop numbered](img/S-F04-01-desktop-numbered.jpg) | ![S-F04-01 desktop error numbered](img/S-F04-01-desktop-error-numbered.jpg) |
+| ![S-F04-01 desktop numbered](img/S-F04-01-desktop-numbered.png) | ![S-F04-01 desktop error numbered](img/S-F04-01-desktop-error-numbered.png) |
 
 | Empty, numbered | Loading, numbered |
 | ----- | ----- |
-| ![S-F04-01 desktop empty numbered](img/S-F04-01-desktop-empty-numbered.jpg) | ![S-F04-01 desktop loading numbered](img/S-F04-01-desktop-loading-numbered.jpg) |
+| ![S-F04-01 desktop empty numbered](img/S-F04-01-desktop-empty-numbered.png) | ![S-F04-01 desktop loading numbered](img/S-F04-01-desktop-loading-numbered.png) |
 
 | Success, numbered |
 | ----- |
-| ![S-F04-01 desktop success numbered](img/S-F04-01-desktop-success-numbered.jpg) |
+| ![S-F04-01 desktop success numbered](img/S-F04-01-desktop-success-numbered.png) |
 
 ### 2.2 Mobile (`430x932px`)
+
+![S-F04-01 Mobile Default](img/S-F04-01-mobile.png)
 
 **Numbered (Mobile):** each number matches the **Mobile #** column of the element inventory in section 3. Elements `#1`–`#3` and `#5` appear across states (`S-F04-01-mobile-*-numbered.png`), while element `#4` marks the send-failure warning banner in Error state (`S-F04-01-mobile-error-numbered.png`) and the confirmation toast in Success state (`S-F04-01-mobile-success-numbered.png`).
 
