@@ -12,8 +12,7 @@
 ## 1. Language and tone
 
 - Interface language: Vietnamese (`vi_VN`, like the client's website). Labels in this repository
-  are written in English; every label and message below has its Vietnamese version in the
-  translation file. The key labels are seeded in the table at the end of this section.
+  are written in English; every label and message below has its Vietnamese version in the this file. The key labels are seeded in the table at the end of this section.
 - Address staff (Receptionist, Nurse, BOD, Admin) as "bạn". Address family members as "quý khách".
 - A resident is "người cao tuổi" on staff screens (short form "NCT", as in "Mã NCT"), the term the
   client's website and the reference system use. In text for families, a resident is "cụ" + full
