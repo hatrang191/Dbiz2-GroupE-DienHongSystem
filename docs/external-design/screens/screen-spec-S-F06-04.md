@@ -7,7 +7,7 @@
 | Actor             | Admin                                                                                                                    |
 | Priority          | Could                                                                                                                    |
 | Feature           | F-06 Administration                                                                                                      |
-| Activity diagrams | AD-UC-13 (monitor radar status: actions "Role assigned" and "Role outside the permitted scope")                          |
+| Activity diagrams | AD-UC-13 (actions: "Request radar status"; "Show each radar with its status and the time of its last data"; "Tell Admin that the radar status cannot be shown"; "Highlight the Offline radars")                          |
 | Layouts           | Desktop (`768px` and wider, drawn at 1280px, exported 1x) and Mobile (`360–767px`, drawn at 360px, exported 3x = 1080px) |
 | Mockup images     | Section 2 (4 states × 2 layouts, each with a numbered version; No Success state)                                         |
 | Figma frame       | not used (drawn as an HTML wireframe)                                                                                    |
