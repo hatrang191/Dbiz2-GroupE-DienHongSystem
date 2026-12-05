@@ -74,19 +74,19 @@ the API Server checks the session token and the role-based permission on every r
 | Use case | Sequence diagram | Status |
 |---|---|---|
 | UC-01 Create new resident profile | [SD-UC-01.md](SD-UC-01.md) | Done |
-| UC-02 Update resident information | [SD-UC-02.md](docs/use-case/SD-UC-02.md) | Done |
-| UC-03 View resident's profile | [SD-UC-03.md](docs/use-case/SD-UC-03.md) | Done |
-| UC-04 View condition history | [SD-UC-04.md](docs/use-case/SD-UC-04.md) | Done |
-| UC-05 Update condition | [SD-UC-05.md](docs/use-case/SD-UC-05.md) | Done |
-| UC-06 Send and acknowledge alert | [SD-UC-06.md](docs/use-case/SD-UC-06.md) | Done |
-| UC-07 Receive alert notice | [SD-UC-07.md](docs/use-case/SD-UC-07.md) | Done |
-| UC-08 View resident's condition | [SD-UC-08.md](docs/use-case/SD-UC-08.md) | Done |
-| UC-09 Exchange messages between family and nurses | [SD-UC-09.md](docs/use-case/SD-UC-09.md) | Done |
-| UC-10 View reports | [SD-UC-10.md](docs/use-case/SD-UC-10.md) | Done |
-| UC-11 Set up accounts | [SD-UC-11.md](docs/use-case/SD-UC-11.md) | Done |
-| UC-12 Assign role-based permissions | [SD-UC-12.md](docs/use-case/SD-UC-12.md) | Done |
-| UC-13 Monitor radar status | [SD-UC-13.md](docs/use-case/SD-UC-13.md) | Done |
-| UC-14 View access and action logs | [SD-UC-14.md](docs/use-case/SD-UC-14.md) | Done |
+| UC-02 Update resident information | [SD-UC-02.md](SD-UC-02.md) | Done |
+| UC-03 View resident's profile | [SD-UC-03.md](SD-UC-03.md) | Done |
+| UC-04 View condition history | [SD-UC-04.md](SD-UC-04.md) | Done |
+| UC-05 Update condition | [SD-UC-05.md](SD-UC-05.md) | Done |
+| UC-06 Send and acknowledge alert | [SD-UC-06.md](SD-UC-06.md) | Done |
+| UC-07 Receive alert notice | [SD-UC-07.md](SD-UC-07.md) | Done |
+| UC-08 View resident's condition | [SD-UC-08.md](SD-UC-08.md) | Done |
+| UC-09 Exchange messages between family and nurses | [SD-UC-09.md](SD-UC-09.md) | Done |
+| UC-10 View reports | [SD-UC-10.md](SD-UC-10.md) | Done |
+| UC-11 Set up accounts | [SD-UC-11.md](SD-UC-11.md) | Done |
+| UC-12 Assign role-based permissions | [SD-UC-12.md](SD-UC-12.md) | Done |
+| UC-13 Monitor radar status | [SD-UC-13.md](SD-UC-13.md) | Done |
+| UC-14 View access and action logs | [SD-UC-14.md](SD-UC-14.md) | Done |
 
 ## Change log
 
