@@ -14,7 +14,7 @@
 | Failure end state(s) | No condition record is saved while the condition is invalid and earlier records stay unchanged. The nurse is told why and may correct the condition and save again (FR-02-01). |
 | FRs covered | `FR-02-01` , `FR-02-02` , `FR-02-03` |
 | Business rules applied | BR-03 |
-| Version / status | v0.3 · Draft |
+| Version / status | v0.3 · Done |
 | Author | Nguyen Tran Khanh Linh |
 
 ## 1. Diagram
