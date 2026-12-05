@@ -25,7 +25,7 @@
 
 ![S-F04-01 Desktop Default](img/S-F04-01-desktop.png)
 
-**Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. Elements `#1`–`#9` match across all 5 Desktop states (`S-F04-01-desktop-*-numbered.jpg`), while element `#10` (Confirmation toast) appears in the Success state (`S-F04-01-desktop-success-numbered.jpg`).
+**Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. Elements `#1`–`#9` match across all 5 Desktop states (`S-F04-01-desktop-*-numbered.png`), while element `#10` (Confirmation toast) appears in the Success state (`S-F04-01-desktop-success-numbered.png`).
 
 | Default, numbered | Error, numbered |
 | ----- | ----- |
@@ -61,11 +61,11 @@
 
 | State | Desktop image | Mobile image | Notes |
 | ----- | ----- | ----- | ----- |
-| Default | `img/S-F04-01-desktop.png` (`-numbered.jpg`) | `img/S-F04-01-mobile.png` (`-numbered.png`) | Chronological message thread with active composer |
-| Empty | `img/S-F04-01-desktop-empty.png` (`-numbered.jpg`) | `img/S-F04-01-mobile-empty.png` (`-numbered.png`) | Info banner inviting Nurse to start the conversation |
-| Loading | `img/S-F04-01-desktop-loading.png` (`-numbered.jpg`) | `img/S-F04-01-mobile-loading.png` (`-numbered.png`) | Skeleton placeholders shown while fetching thread/messages |
-| Error | `img/S-F04-01-desktop-error.png` (`-numbered.jpg`) | `img/S-F04-01-mobile-error.png` (`-numbered.png`) | Message send failure banner with unsent draft preserved (FR-04-01) |
-| Success | `img/S-F04-01-desktop-success.png` (`-numbered.jpg`) | `img/S-F04-01-mobile-success.png` (`-numbered.png`) | Appends outgoing nurse bubble and displays confirmation toast |
+| Default | `img/S-F04-01-desktop.png` (`-numbered.png`) | `img/S-F04-01-mobile.png` (`-numbered.png`) | Chronological message thread with active composer |
+| Empty | `img/S-F04-01-desktop-empty.png` (`-numbered.png`) | `img/S-F04-01-mobile-empty.png` (`-numbered.png`) | Info banner inviting Nurse to start the conversation |
+| Loading | `img/S-F04-01-desktop-loading.png` (`-numbered.png`) | `img/S-F04-01-mobile-loading.png` (`-numbered.png`) | Skeleton placeholders shown while fetching thread/messages |
+| Error | `img/S-F04-01-desktop-error.png` (`-numbered.png`) | `img/S-F04-01-mobile-error.png` (`-numbered.png`) | Message send failure banner with unsent draft preserved (FR-04-01) |
+| Success | `img/S-F04-01-desktop-success.png` (`-numbered.png`) | `img/S-F04-01-mobile-success.png` (`-numbered.png`) | Appends outgoing nurse bubble and displays confirmation toast |
 
 All colours, fonts and corners come from the design tokens in
 [ui-conventions.md](../ui-conventions.md#7-design-tokens).
