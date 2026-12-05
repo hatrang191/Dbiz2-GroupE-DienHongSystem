@@ -25,7 +25,7 @@
 
 ![S-F03-01 Desktop Default](img/S-F03-01-desktop.png)
 
-**Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. Elements `#10` and `#11` (Alert table and row actions) appear in the Default (`S-F03-01-desktop-numbered.jpg`) and Success (`S-F03-01-desktop-success-numbered.jpg`) states, while element `#9` (Message area) replaces the table in the Empty (`S-F03-01-desktop-empty-numbered.jpg`) and Error (`S-F03-01-desktop-error-numbered.jpg`) states. Element `#12` (Confirmation toast) appears in the Success state (`S-F03-01-desktop-success-numbered.jpg`).
+**Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. Elements `#10` and `#11` (Alert table and row actions) appear in the Default (`S-F03-01-desktop-numbered.png`) and Success (`S-F03-01-desktop-success-numbered.png`) states, while element `#9` (Message area) replaces the table in the Empty (`S-F03-01-desktop-empty-numbered.png`) and Error (`S-F03-01-desktop-error-numbered.png`) states. Element `#12` (Confirmation toast) appears in the Success state (`S-F03-01-desktop-success-numbered.png`).
 
 | Default, numbered | Error, numbered | 
 | ----- | ----- | 
@@ -61,11 +61,11 @@
 
 | State | Desktop image | Mobile image | Notes | 
 | ----- | ----- | ----- | ----- | 
-| Default | `img/S-F03-01-desktop.png` (`-numbered.jpg`) | `img/S-F03-01-mobile.png` (`-numbered.png`) | Active alerts sorted by priority (unacknowledged first) | 
-| Empty | `img/S-F03-01-desktop-empty.png` (`-numbered.jpg`) | `img/S-F03-01-mobile-empty.png` (`-numbered.png`) | Info banner confirming continuous radar monitoring | 
-| Loading | `img/S-F03-01-desktop-loading.png` (`-numbered.jpg`) | `img/S-F03-01-mobile-loading.png` (`-numbered.png`) | Skeleton row/card placeholders while fetching data | 
-| Error | `img/S-F03-01-desktop-error.png` (`-numbered.jpg`) | `img/S-F03-01-mobile-error.png` (`-numbered.png`) | Network/load failure banner with "Thử lại" action | 
-| Success | `img/S-F03-01-desktop-success.png` (`-numbered.jpg`) | `img/S-F03-01-mobile-success.png` (`-numbered.png`) | Alert acknowledged (`Đã tiếp nhận`) with confirmation toast | 
+| Default | `img/S-F03-01-desktop.png` (`-numbered.png`) | `img/S-F03-01-mobile.png` (`-numbered.png`) | Active alerts sorted by priority (unacknowledged first) | 
+| Empty | `img/S-F03-01-desktop-empty.png` (`-numbered.png`) | `img/S-F03-01-mobile-empty.png` (`-numbered.png`) | Info banner confirming continuous radar monitoring | 
+| Loading | `img/S-F03-01-desktop-loading.png` (`-numbered.png`) | `img/S-F03-01-mobile-loading.png` (`-numbered.png`) | Skeleton row/card placeholders while fetching data | 
+| Error | `img/S-F03-01-desktop-error.png` (`-numbered.png`) | `img/S-F03-01-mobile-error.png` (`-numbered.png`) | Network/load failure banner with "Thử lại" action | 
+| Success | `img/S-F03-01-desktop-success.png` (`-numbered.png`) | `img/S-F03-01-mobile-success.png` (`-numbered.png`) | Alert acknowledged (`Đã tiếp nhận`) with confirmation toast | 
 
 All colours, fonts and corners come from the design tokens in
 [ui-conventions.md](../ui-conventions.md#7-design-tokens).
