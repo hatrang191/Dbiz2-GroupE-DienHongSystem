@@ -7,7 +7,7 @@
 | Actor             | Admin                                                                                                                    |
 | Priority          | Must                                                                                                                     |
 | Feature           | F-06 Administration                                                                                                      |
-| Activity diagrams | AD-UC-11 (set up account), AD-UC-12 (assign role-based permissions)                                                      |
+| Activity diagrams | AD-UC-11 (actions: "Request account management and choose an operation"; "Select an active account and provide the changes"; "Select an active account to deactivate"; "Admin confirm the deactivation"), AD-UC-12 (action: "Identify the account to assign a role to")                                                      |
 | Layouts           | Desktop (`768px` and wider, drawn at 1280px, exported 1x) and Mobile (`360–767px`, drawn at 360px, exported 3x = 1080px) |
 | Mockup images     | Section 2 (5 states × 2 layouts, each with a numbered version)                                                           |
 | Figma frame       | not used (drawn as an HTML wireframe)                                                                                    |
@@ -119,31 +119,30 @@ Which elements appear in which state:
 | 12 | Search button | Desktop | click | Re-fetches the list for the text in #11 | stays (Loading → Default / Empty / Error) |
 | 20 | "Sửa" | Both | click / tap | Desktop: opens the Create or edit account dialog filled with the account. Mobile: opens the full-screen form | S-F06-02 |
 | 21 | "Gán vai trò" | Both | click / tap | Desktop: opens the Assign role dialog for the account. Mobile: opens the full-screen form | S-F06-03 |
-| 22 | "Vô hiệu hóa tài khoản" | Both | click / tap | Deactivates the account. Shows Success: status "Đã vô hiệu hóa", note #26 and toast #27 | stays (Success) |
+| 22 | "Vô hiệu hóa tài khoản" | Both | click / tap | Asks for confirmation in a confirm modal (not drawn). On confirm, deactivates the account and shows Success: status "Đã vô hiệu hóa", note #26 and toast #27 | stays (Success) |
 | 27 | Toast | Both | none (4s) | Dismisses itself | stays |
 
 ## 6. Screen-level rules
 
 | Rule ID | Rule | Source |
 |---|---|---|
-| SR-001 | The API Server verifies the session token and role permissions before returning account data; only the Admin role can open this screen. Unauthorized requests go back to the role's home screen with an access-denied message. | BR-06-01, FR-06-03 |
-| SR-002 | The role filter, the status filter and the search text work together: the list shows only the accounts that match all three. The search matches the full name and the username. | FR-06-07 |
+| SR-001 | The API Server verifies the session token and role permissions before returning account data; only the Admin role can open this screen. Unauthorized requests go back to the role's home screen with an access-denied message. | BR-13, FR-06-03 |
+| SR-002 | The role filter, the status filter and the search text work together: the list shows only the accounts that match all three. The search matches the full name and the username. | ui-conventions.md §4 |
 | SR-003 | The count line shows the number of accounts in the current result and how many of them are active. When the result is empty it shows "0 tài khoản" only. | FR-06-07 |
-| SR-004 | Deactivating an account keeps its row in the list with status "Đã vô hiệu hóa". A deactivated account cannot sign in and has no "Sửa", "Gán vai trò" or "Vô hiệu hóa tài khoản" action. | FR-06-06 |
+| SR-004 | Deactivating an account keeps its row in the list with status "Đã vô hiệu hóa". A deactivated account cannot sign in and has no "Sửa", "Gán vai trò" or "Vô hiệu hóa tài khoản" action. | FR-06-07 |
 | SR-005 | "Tạo tài khoản" and "Sửa" open S-F06-02, and "Gán vai trò" opens S-F06-03: a dialog on desktop, a full-screen form on mobile. Returning with "Quay lại" shows this list again. | FR-06-01, FR-06-02, FR-06-03 |
 | SR-006 | Dates follow `dd/MM/yyyy HH:mm` (24-hour). Role and status labels are shown in Vietnamese. | `ui-conventions.md` §2 |
 | SR-007  | Deactivation always asks for confirmation first; it signs the person out at once and cannot be undone; the account data and history are kept.                                                                                                                 | FR-06-07, AD-UC-11 `D6`                               |
 | SR-008  | The signed-in Admin cannot deactivate their own account, and the API Server refuses to deactivate the last active Admin.                                                                                                                                      | open question 2, FR-06-07                             |
 | SR-009  | The username of a deactivated account stays reserved; an Inactive account is not reactivated.                                                                                                                            | S-F06-02 SR-001, open question 1                      |
-| SR-010  | The count line counts the accounts that match the filters and the search, and how many of them are Active; it is recomputed after every deactivation.                                                                                                         | FR-06-07                                              |
 
 ## 7. Linked requirements
 
 | FR ID    | What this screen does for it                                                                    |
 | -------- | ----------------------------------------------------------------------------------------------- |
 | FR-06-01 | Starts account creation with "Tạo tài khoản" (S-F06-02) and shows the new account in the list   |
-| FR-06-02 | Starts account editing with "Sửa" (S-F06-02) and shows the updated account in the list          |
-| FR-06-03 | Starts role assignment with "Gán vai trò" (S-F06-03) and restricts the screen to the Admin role |
+| FR-06-02 | Starts role assignment with Gán vai trò        |
+| FR-06-03 | Restricts the screen to the Admin role |
 | FR-06-06 | "Sửa" selects the Active account whose information will change (S-F06-02)                       |
 | FR-06-07 | "Vô hiệu hóa tài khoản" deactivates an Active account after confirmation                        |
 
