@@ -27,15 +27,15 @@
 
 | Default, numbered | Error, numbered | 
 | ----- | ----- | 
-| ![S-F03-01 desktop default numbered](img/S-F03-01-desktop-numbered.jpg) | ![S-F03-01 desktop error numbered](img/S-F03-01-desktop-error-numbered.jpg) | 
+| ![S-F03-01 desktop default numbered](img/S-F03-01-desktop-numbered.png) | ![S-F03-01 desktop error numbered](img/S-F03-01-desktop-error-numbered.png) | 
 
 | Empty, numbered | Loading, numbered | 
 | ----- | ----- | 
-| ![S-F03-01 desktop empty numbered](img/S-F03-01-desktop-empty-numbered.jpg) | ![S-F03-01 desktop loading numbered](img/S-F03-01-desktop-loading-numbered.jpg) | 
+| ![S-F03-01 desktop empty numbered](img/S-F03-01-desktop-empty-numbered.png) | ![S-F03-01 desktop loading numbered](img/S-F03-01-desktop-loading-numbered.png) | 
 
 | Success, numbered | 
 | ----- | 
-| ![S-F03-01 desktop success numbered](img/S-F03-01-desktop-success-numbered.jpg) | 
+| ![S-F03-01 desktop success numbered](img/S-F03-01-desktop-success-numbered.png) | 
 
 ### 2.2 Mobile (`430x932px`)
 
