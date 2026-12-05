@@ -14,7 +14,7 @@
 | Failure end state(s) | Access to the selected resident cannot be verified: no condition is shown and the family member sees an access-denied message (FR-04-01). |
 | FRs covered | `FR-04-01`, `FR-04-02` |
 | Business rules applied | BR-04, BR-12 |
-| Version / status | v0.2 · Draft |
+| Version / status | v0.2 · Done |
 | Author | Nguyen Tran Khanh Linh |
 
 ## 1. Diagram
