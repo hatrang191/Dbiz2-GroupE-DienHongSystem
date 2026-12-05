@@ -21,9 +21,9 @@
 
 ## 2. Mockup
 
-![S-F03-01 Desktop Default](img/S-F03-01-desktop.png)
-
 ### 2.1 Desktop (`1440x900px`)
+
+![S-F03-01 Desktop Default](img/S-F03-01-desktop.png)
 
 **Numbered (Desktop):** each number matches the **Desktop #** column of the element inventory in section 3. Elements `#10` and `#11` (Alert table and row actions) appear in the Default (`S-F03-01-desktop-numbered.jpg`) and Success (`S-F03-01-desktop-success-numbered.jpg`) states, while element `#9` (Message area) replaces the table in the Empty (`S-F03-01-desktop-empty-numbered.jpg`) and Error (`S-F03-01-desktop-error-numbered.jpg`) states. Element `#12` (Confirmation toast) appears in the Success state (`S-F03-01-desktop-success-numbered.jpg`).
 
@@ -40,6 +40,8 @@
 | ![S-F03-01 desktop success numbered](img/S-F03-01-desktop-success-numbered.png) | 
 
 ### 2.2 Mobile (`430x932px`)
+
+![S-F03-01 Mobile Default](img/S-F03-01-mobile.png)
 
 **Numbered (Mobile):** each number matches the **Mobile #** column of the element inventory in section 3. Elements `#3` and `#4` (Unacknowledged and acknowledged alert cards) appear in the Default (`S-F03-01-mobile-numbered.png`) and Success (`S-F03-01-mobile-success-numbered.png`) states, while element `#6` (Empty/Error banner) replaces the alert cards in the Empty (`S-F03-01-mobile-empty-numbered.png`) and Error (`S-F03-01-mobile-error-numbered.png`) states. Element `#5` marks the bottom tab bar across states (and the confirmation toast above it in Success state).
 
