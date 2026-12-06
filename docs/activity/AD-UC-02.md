@@ -7,7 +7,7 @@
 | **Feature** | F-01 Resident Profile Management |
 | **Primary actor** | Receptionist |
 | **Lanes** | Receptionist · Dien Hong system |
-| **Inputs (L3-L5)** | UC-02 activity diagram (`UC-2-Update resident profile.mmd`). Related context/sequence references should be confirmed against the project artifacts. |
+| **Inputs (L3-L5)** | UC-02 activity diagram (`UC-2-Update resident profile.md`). Related context/sequence references should be confirmed against the project artifacts. |
 | **Trigger** | The receptionist selects a resident whose information needs to be updated. |
 | **Preconditions** | The receptionist is signed in and has permission to update resident information. The resident profile already exists. |
 | **Success end state** | The resident profile is updated and the receptionist sees the updated information. The system stores the changes with the time and staff name. |
