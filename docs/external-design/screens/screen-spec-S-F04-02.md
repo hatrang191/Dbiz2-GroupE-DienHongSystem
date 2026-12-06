@@ -15,7 +15,7 @@
 
 ## 1. Purpose
 
-**Shown when:** a signed-in Residents' Family member opens the app; this is the family home screen. It lists only the residents linked to their account, which is the result of the access check at sign-in (FR-04-01). They select one of them and read the current condition (UC-08, FR-04-02).
+**Shown when:** a signed-in Residents' Family member opens the app; this is the family home screen. It lists only the residents linked to their account, read from the links of the signed-in account (FR-04-01); there is always at least one (FR-06-04). They select one of them and read the current condition (UC-08, FR-04-02).
 
 **The user leaves this screen when:** they open "Cảnh báo" (S-F03-02) or "Tin nhắn" (S-F04-03) from the sidebar (desktop) or bottom tab bar (mobile).
 
@@ -76,10 +76,10 @@ Which elements appear in which state:
 
 | State | What the user sees | Trigger |
 |---|---|---|
-| Default | Resident chips and the condition card of the selected resident. Desktop: sidebar shell with a centred `600px` page card. Mobile: app bar, full-width card and bottom tab bar. | Access verified at sign-in and the linked residents listed; the latest condition of the selected resident retrieved (FR-04-01, FR-04-02) |
+| Default | Resident chips and the condition card of the selected resident. Desktop: sidebar shell with a centred `600px` page card. Mobile: app bar, full-width card and bottom tab bar. | The linked residents listed and the latest condition of the selected resident retrieved (FR-04-01, FR-04-02) |
 | Empty (no condition recorded) | Chips stay; an information banner (`colour/info-bg`) replaces the condition card. Desktop: inside the page card. Mobile: full width above the tab bar area. | No condition recorded for the selected resident (FR-04-02) |
 | Loading | Chips stay; a skeleton card (`colour/surface-secondary`) replaces the condition card, in the same position on each layout. | Condition being fetched, also after choosing another resident |
-| Error | Chips stay; a warning banner (`colour/warning-bg`) with "Tải lại" replaces the card (desktop: button at the right; mobile: button below the message). No value is shown as current. A refused condition request (FR-04-01) is not drawn on this screen: the server returns no data and nothing about the refusal is shown. | The fetch request fails |
+| Error | Chips stay; a warning banner (`colour/warning-bg`) with "Tải lại" replaces the card (desktop: button at the right; mobile: button below the message). No value is shown as current. A refused condition request (FR-04-01) is not an Error: the screen reloads as on opening (SR-007). | The fetch request fails |
 | Success / confirmation | Not applicable: this screen only reads data. | — |
 
 ## 5. Interactions and navigation
@@ -92,25 +92,26 @@ Which elements appear in which state:
 | 3 | Account menu (top right) | Desktop | click | Opens the account menu (contents not specified) | stays |
 | 3 | Avatar button in app bar | Mobile | tap | Opens the account menu (contents not specified) | stays |
 | 4 | "Tình trạng" (active) | Both | click / tap | Stays on the current screen | stays |
-| 8 | Unselected resident chip | Both | click / tap | Selects the resident; the server checks the link again, then fetches their condition | stays (Loading → Default / Empty / Error) |
+| 8 | Unselected resident chip | Both | click / tap | Selects the resident; the server checks the link again, then fetches their condition; if the link is not valid, the screen reloads (SR-007) | stays (Loading → Default / Empty / Error) |
 | 13 | "Tải lại" | Both | click / tap | Fetches the selected resident's condition again | stays |
 
 ## 6. Screen-level rules
 
 | Rule ID | Rule                                                                                                                                                                                                                                | Source                                                |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| SR-001  | The system verifies access when the home screen loads (it lists only the residents linked to the family account) and again on every condition request. A family member must not see a condition belonging to an unlinked resident. | FR-04-01, BR-12, SD-UC-08 |
+| SR-001  | The system lists only the residents linked to the family account when the home screen loads, and checks the link again on every condition request. A family member must not see a condition belonging to an unlinked resident. | FR-04-01, BR-12, SD-UC-08 |
 | SR-002  | The resident selector lists only residents linked to the current family account. Selecting a chip changes which resident's condition is requested and displayed. Data belonging to different residents must not be mixed.           | FR-04-02, BR-12, AD-UC-08                             |
 | SR-003  | The screen displays the current condition from the selected resident's most recent saved Resident Condition Record, together with that record's date and time. Earlier records remain unchanged; this screen only reads the record. | FR-04-02, BR-04, FR-02-03, SD-UC-08                   |
 | SR-004  | If no condition has been recorded for the selected resident, the screen displays the information message instead of an empty or misleading condition value.                                                                         | FR-04-02, AD-UC-08                                    |
 | SR-005  | The family member cannot create, edit or delete a condition record from this screen.                                                                                                                                                | UC-08, AD-UC-08                                       |
-| SR-006  | A failed condition-fetch request must not be presented as a current condition. The **Tải lại** action retries the read request for the currently selected resident.                                                                 | Error state; clarification required (section 9) |
+| SR-006  | A failed condition-fetch request must not be presented as a current condition. The **Tải lại** action retries the read request for the currently selected resident. 
+| SR-007  | If a condition request is refused (link not valid), the screen returns no data and reloads as on opening: it lists the linked residents again and shows the first one. No message is shown. | FR-04-01, BR-12, AD-UC-08 s6 |
 
 ## 7. Linked requirements
 
 | FR ID    | What this screen does for it                                                                                                                                                                        |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-04-01 | Verifies the family member's access when they sign in and lists only the residents linked to their account. Each condition request is verified again on the server; if the link is not valid, no data is returned. |
+| FR-04-01 | Lists only the residents linked to the account when the home screen opens. Each condition request is checked again on the server; if the link is not valid, no data is returned and the screen reloads (SR-007). |
 | FR-04-02 | Lets the family member select one of their linked residents and read that resident's current condition. If no condition has been recorded, the screen tells the family member so.                   |
 
 ## 8. Responsive and accessibility notes
@@ -126,7 +127,7 @@ Which elements appear in which state:
 | # | Question | Blocking? | Status |
 | - | ----- | ----- | ----- |
 | 1 | [NEEDS CLARIFICATION: What technical failures should trigger the fetch-error state, and should clicking **Tải lại** simply repeat the same read request? No FR in the current UC-08 scope defines network/server failure handling or retry behaviour.] | No | Open. Provisional UI assumption: a failed read request shows the warning banner; **Tải lại** retries the read for the selected resident. No data is changed. |
-| 2 | [NEEDS CLARIFICATION: what does the home screen show when the account has no linked residents?] | No | Open. Default: an empty list. |
+| 2 | [NEEDS CLARIFICATION: what does the home screen show when the account has no linked residents?] | No | Resolved: this cannot happen. A family account always has at least one linked resident (FR-06-04, S-F06-02 SR-003). |
 
 ---
 
