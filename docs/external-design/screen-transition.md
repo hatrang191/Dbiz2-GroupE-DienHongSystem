@@ -142,6 +142,7 @@ flowchart LR
 | Residents' Family | UC-07 to UC-08   | S-F03-02 Alert notice and closed notice with outcome → S-F04-02 Resident condition ("taps Back") |
 | Residents' Family | UC-08 to UC-09   | S-F04-02 Resident condition → S-F04-03 Chat with nurse ("taps Chat with nurse")                                                                                                          |
 | Admin             | UC-11 to UC-12   | S-F06-02 Create or edit account → S-F06-01 Account management ("[account saved] taps Back") → S-F06-03 Assign role to account ("taps Assign role"); S-F06-01 serves both UC-11 and UC-12 |
+| Admin | UC-14 to UC-11 | S-F06-05 Log list with filters → S-F06-01 Account management ("taps Account management in the menu") → S-F06-02 Create or edit account ("taps Create account or Edit account"); a deactivation stays on S-F06-01 ("taps Deactivate, confirms in dialog") |
 | Admin             | UC-14 to UC-12   | S-F06-05 Log list with filters → S-F06-01 Account management ("taps Account management in the menu") → S-F06-03 Assign role to account ("taps Assign role")                              |
 | Admin             | UC-13 to UC-14   | S-F06-04 Radar status list → S-F06-05 Log list with filters ("taps View logs")                                                                                                           |
 
