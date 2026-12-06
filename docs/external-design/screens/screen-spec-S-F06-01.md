@@ -73,7 +73,7 @@ All colours, fonts and corners come from the design tokens in [ui-conventions.md
 | 20 | Sửa | Row action button in "Thao tác" | Button in the card, first of the 3 buttons | Opens S-F06-02 in edit mode for this account | No | none |
 | 21 | Gán vai trò | Row action button in "Thao tác" | Button in the card, next to #20 | Opens S-F06-03 for this account | No | none |
 | 22 | Vô hiệu hóa tài khoản | Row action button in "Thao tác" | Full-width button under #20 and #21 | Deactivates this account | No | none |
-| 23 | Message area | Message under the filters. Empty: info message "Không có tài khoản nào khớp “[search text]”. Kiểm tra tên hoặc tên đăng nhập." Error: warning message "Chưa tải được danh sách tài khoản. Kiểm tra kết nối và thử lại." | Same messages, same position | Empty: the search text typed in #11. Error: API request failure | No | none |
+| 23 | Message area | Message under the filters. Empty: info message "Không có tài khoản nào khớp “[search text]”. Kiểm tra tên hoặc tên đăng nhập." Error: warning message "Chưa tải được danh sách tài khoản. Kiểm tra kết nối và thử lại." | Same messages, same position | Empty: the search text typed in #11. Error: API request failure. Last Active Admin: warning message "Không thể vô hiệu hóa Admin cuối cùng đang hoạt động." (section 4, BR-16). | No | none |
 | 24 | Loading text | "Đang tải danh sách tài khoản…" above the table | Same text under #7 | Static text | No | none |
 | 25 | Loading placeholders | Grey placeholder rows under the table header | Grey placeholder cards | Static | No | none |
 | 26 | Deactivated note | In the "Thao tác" cell of the account just deactivated, replaces #20–#22: "Đã vô hiệu hóa lúc 18/11/2026 14:40" | On the card, replaces the buttons: "Đã vô hiệu hóa lúc 18/11/2026 14:40 · không thể đăng nhập" | Deactivation time of the account, `dd/MM/yyyy HH:mm` | No | none |
@@ -101,6 +101,10 @@ Which elements appear in which state:
 | Error | Title, buttons and filters stay visible. A warning message (`colour/warning-bg`) says the list could not be loaded. Desktop: "Tải lại" is in the page header row as always. Mobile: "Tải lại" appears below the message. Count line and list are hidden. | API request to fetch the account list fails or times out |
 | Success / confirmation | The default list with the deactivated account changed: status "Đã vô hiệu hóa", its actions replaced by the note with the deactivation time (#26), and a dark toast (`colour/toast`, auto-dismisses after 4s) "Đã vô hiệu hóa tài khoản [username]." | Admin selects "Vô hiệu hóa tài khoản" on an active account and the API Server confirms it |
 
+**Situations described in words, not drawn:**
+
+- Last Active Admin: the Admin confirms the deactivation of the only Active Admin account (another Admin's own account is never offered, AD-UC-11 A5). The API Server refuses it (BR-16, FR-06-07). The list stays as in Default and nothing changes: the account keeps the status "Đang hoạt động" and its actions, no note #26 and no toast #27 appear. The warning banner (#23) on colour/warning-bg says "Không thể vô hiệu hóa Admin cuối cùng đang hoạt động." (You cannot deactivate the last active Admin.) (new) until the Admin selects another action or reloads the list.
+
 ## 5. Interactions and navigation
 
 | # | Element | Layout | User action | System response | Goes to screen |
@@ -119,7 +123,7 @@ Which elements appear in which state:
 | 12 | Search button | Desktop | click | Re-fetches the list for the text in #11 | stays (Loading → Default / Empty / Error) |
 | 20 | "Sửa" | Both | click / tap | Desktop: opens the Create or edit account dialog filled with the account. Mobile: opens the full-screen form | S-F06-02 |
 | 21 | "Gán vai trò" | Both | click / tap | Desktop: opens the Assign role dialog for the account. Mobile: opens the full-screen form | S-F06-03 |
-| 22 | "Vô hiệu hóa tài khoản" | Both | click / tap | Asks for confirmation in a confirm modal (not drawn). On confirm, deactivates the account and shows Success: status "Đã vô hiệu hóa", note #26 and toast #27 | stays (Success) |
+| 22 | "Vô hiệu hóa tài khoản" | Both | click / tap | Asks for confirmation in a confirm modal (not drawn). On confirm, deactivates the account and shows Success: status "Đã vô hiệu hóa", note #26 and toast #27. If it is the last Active Admin, the API Server refuses and #23 shows the message of section 4 (BR-16). | stays (Success) |
 | 27 | Toast | Both | none (4s) | Dismisses itself | stays |
 
 ## 6. Screen-level rules
@@ -133,7 +137,7 @@ Which elements appear in which state:
 | SR-005 | "Tạo tài khoản" and "Sửa" open S-F06-02, and "Gán vai trò" opens S-F06-03: a dialog on desktop, a full-screen form on mobile. Returning with "Quay lại" shows this list again. | FR-06-01, FR-06-02, FR-06-03 |
 | SR-006 | Dates follow `dd/MM/yyyy HH:mm` (24-hour). Role and status labels are shown in Vietnamese. | `ui-conventions.md` §2 |
 | SR-007  | Deactivation always asks for confirmation first; it signs the person out at once and cannot be undone; the account data and history are kept.                                                                                                                 | FR-06-07, AD-UC-11 `D6`                               |
-| SR-008  | The signed-in Admin cannot deactivate their own account, and the API Server refuses to deactivate the last active Admin.                                                                                                                                      | open question 2, FR-06-07                             |
+| SR-008  | The signed-in Admin cannot deactivate their own account, and the API Server refuses to deactivate the last active Admin.                                                                                                                                      | open question 8 (AD-UC-11), FR-06-07, BR-16                             |
 | SR-009  | The username of a deactivated account stays reserved; an Inactive account is not reactivated.                                                                                                                            | S-F06-02 SR-001, open question 1                      |
 
 ## 7. Linked requirements
@@ -160,7 +164,7 @@ Which elements appear in which state:
 | #   | Question                                                                                                                                       | Blocking? | Status                                                                                                                                                                              |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Can the Admin reactivate an Inactive account?                                                                                                  | No.       | Open. Default (AD-UC-11 open question 5): no; the Admin creates a new account with a new username, and the old username stays reserved.                                             |
-| 2   | May an Admin deactivate their own account or the last active Admin?                                                                            | Yes.      | Open. Default, applied until the client answers: not their own account, and the API Server refuses to deactivate the last active Admin; another Admin's account may be deactivated. |
+| 2   | May an Admin deactivate their own account or the last active Admin?                                                                            | Yes.      | Clossed. Default: Not their own account, and the API Server refuses to deactivate the last active Admin; another Admin's account may be deactivated. |
 
 
 ---
