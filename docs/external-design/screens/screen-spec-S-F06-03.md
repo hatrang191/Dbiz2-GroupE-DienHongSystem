@@ -7,7 +7,7 @@
 | Actor             | Admin                                                                                                                    |
 | Priority          | Must                                                                                                                     |
 | Feature           | F-06 Administration                                                                                                      |
-| Activity diagrams | AD-UC-12 (actions: "Role assigned" and "Role outside the permitted scope")                 |
+| Activity diagrams | AD-UC-12 (actions: "Role assignment" and "Role outside the permitted scope")                 |
 | Layouts           | Desktop (`768px` and wider, drawn at 1280px, exported 1x) and Mobile (`360–767px`, drawn at 360px, exported 3x = 1080px) |
 | Mockup images     | Section 2 (5 states × 2 layouts, each with a numbered version)                                                           |
 | Figma frame       | not used (drawn as an HTML wireframe)                                                                                    |
