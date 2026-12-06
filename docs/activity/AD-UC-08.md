@@ -134,7 +134,7 @@ An action that cannot be traced is a missing FR. These are the changes v0.4 need
 | W1 | FR-04-01 | Keep the name. New text: "WHEN a family member opens the home screen, the system SHALL list only the residents linked to their account. IF a request for a resident's condition is not linked to the account, THEN the system SHALL refuse it and return no data." (Done) |
 | W1 | FR-04-01-BE | "Read the linked residents of the session's account; check the family-to-resident link on every condition request" (Done) |
 | S-F04-02 | Section 6, section 9 | Add SR-007 ("If a condition request is refused, the screen returns no data and reloads as on opening: it lists the linked residents again and shows the first one. No message is shown."). No state changes. (Done) |
-| Activity index | UC-08 row | Rules: BR-12 for the link check (not BR-04). |
+| Activity index | UC-08 row | Rules: BR-12 for the link check (not BR-04). (Done) |
 
 ---
 
