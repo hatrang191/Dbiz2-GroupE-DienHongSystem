@@ -54,8 +54,8 @@ Screen ID pattern: `S-<feature>-<nn>`. Shared screens use `S-F00-<nn>`.
 | Add message to conversation with the nurses; Add message to conversation with that family (`AD-UC-09` s1, s2) | Success state of S-F04-03 and S-F04-01 (FR-04-03, FR-04-04) |
 | Reject request (`AD-UC-11` S1); Reject request due to insufficient permission (`AD-UC-12` S1, `AD-UC-13` S1) | Refused request: the user returns to the home screen of their role with an access-denied message (FR-06-03) |
 | Identify and report information errors (`AD-UC-11` S2) | Error state of S-F06-02; the Admin answers Continue creating or editing the account? on the same screen (`AD-UC-11` D3, FR-06-04) |
-| Deactivate account (`AD-UC-11` S8) | Success of the Deactivate account modal when D6 is [Yes]: Account [Inactive] (`AD-UC-11` D6, O2, FR-06-07) |
+| Deactivate account (`AD-UC-11` S7) | Success of the Deactivate account modal when D6 is [Yes]: Account [Inactive] (`AD-UC-11` D6, O2, FR-06-07) |
 | Confirm that the operation is complete (`AD-UC-11` S4) | Success state of S-F06-02 after create or edit, and of S-F06-01 after deactivate (FR-06-01, FR-06-06, FR-06-07) |
 | Record the action in the action log (`AD-UC-11` S6, `AD-UC-12` S7) | No user interface; the entries are listed on S-F06-05 (FR-06-08) |
-| Reject role assignment request outside the permitted scope (`AD-UC-12` S5) | Error state of S-F06-03; the Admin chooses again (FR-06-03) |
+| Reject role assignment request outside the permitted scope (`AD-UC-12` S5) | Error state of S-F06-02; the Admin chooses again (FR-06-02) |
 | Tell Admin that the radar status cannot be shown (`AD-UC-13` S4) | Error state of S-F06-04 (FR-06-11) |
