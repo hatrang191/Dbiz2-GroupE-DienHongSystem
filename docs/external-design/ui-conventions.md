@@ -329,7 +329,7 @@ kept from v1, so a mistyped field never looks like an emergency. Pink never mark
 | Report cannot be loaded (FR-05-01) | what happened + retry | "The report cannot be loaded. Check your connection and try again." |
 | No account matches the search | what happened + what to do | "No account matches “Hùng”. Check the name or the username." |
 | Account list cannot be loaded | what happened + retry | "The account list cannot be loaded. Check your connection and try again." |
-| Account created (FR-06-04) | what happened | "Account family012 created for Trần Thị Mai." |
+| Account created (FR-06-01) | what happened | "Account family012 created for Trần Thị Mai." |
 | Account saved (FR-06-06) | what happened | "Account family012 saved." |
 | Account deactivated (FR-06-07) | what happened | "Account nurse03 deactivated." |
 | Role replaces permissions (FR-06-02) | consequence | "The new role replaces the current role and all of its permissions." |
