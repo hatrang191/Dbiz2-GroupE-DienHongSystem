@@ -23,7 +23,7 @@ read sections 1 to 7 before any task and follow them.
    (Won't-have: Family Visit Booking, External Services, QR Payment) stays out, even if it seems useful. The priority that counts is the **effective priority** in W4, not the initial priority
    in W1.
 6. **When something is missing or unclear, ask; do not guess.** Add a row to the Open questions table of the file you are working on, written as `[NEEDS CLARIFICATION: <question>]`, and mark whether it blocks the work. A guess written as a decision is the most expensive kind of error.
-7. **Screens follow the external design exactly.** Elements, states and navigation come from the Screen Spec; colours, fonts, spacing, corners and frame width come only from the design tokens in `ui-conventions.md`, section 6. The Element names in section 3 of a Screen Spec are the component names; the numbers on `*-numbered.png` match its `#` column.
+7. **Screens follow the external design exactly.** Elements, states and navigation come from the Screen Spec; colours, fonts, spacing, corners and frame width come only from the design tokens in `ui-conventions.md`, section 7. The Element names in section 3 of a Screen Spec are the component names; the numbers on `*-numbered.png` match its `#` column.
 8. **Do not edit history.** Accepted ADRs are not rewritten: a new ADR supersedes an old one.
    Change log rows, verification log rows and `ai-log.md` rows are only appended.
 9. **Do not edit images by hand.** Images in `screens/img/` are exports from the team's drawing tool. If a screen changes, say which image must be redrawn.
@@ -130,8 +130,8 @@ empty. Do not change files while checking.
 - Diagrams are Mermaid code blocks inside the `.md` files. The activity diagrams use
   `swimlane-beta`, which needs Mermaid 11.16 or later; if a block does not render, paste it into [mermaid.live](https://mermaid.live). In flowcharts every label is in double quotes and no node is named `end`.
 - Mermaid has no use case diagram type, so the Use Case Diagram is drawn as a flowchart.
-- Interface text is in ____ (see `ui-conventions.md`).
-- Dates ____, times ____, money in VND with dots for thousands (`3.160.000`).
+- Interface text is in Vietnamese (see `ui-conventions.md`).
+- Dates `dd/MM/yyyy` , times `HH:mm`, money in VND with dots for thousands (`3.160.000`).
 - Person-hours, rates and thresholds follow the class Parameters of the Lesson 5 workbook. The benefit figures in W6 are team estimates for coursework, not verified client financial data.
 
 ## 7. State of this package
@@ -140,7 +140,7 @@ The package is complete: all diagrams and documents are **Done**.
 
 - Sequence diagrams: Sequence diagrams corresponding to each UC in `use-case-diagram.md` (from `UC-01` to `UC-14`) are drawn.
 - Activity diagrams: `AD-UC-01, AD-UC-02, AD-UC-05, AD-UC-06, AD-UC-07, AD-UC-08, AD-UC-09, AD-UC-11, AD-UC-12` and `AD-UC-13` are written out. The use cases that have no activity diagram, and why, are listed in `activity-index.md`.
-- Screen Specs: All the screen spec (from `S-F00-01` to `S-F06-05`) are written out, with all five states and the numbered images.
+- Screen Specs: All the screen spec (from `S-F00-01` to `S-F06-05`) are written out, with synchronized, numbered state images; for some screen-specs, the 'Success' state is not applicable.
 - Open questions marked `[NEEDS CLARIFICATION: ...]` are listed in the AD and Screen Spec files; those with an answer show it in the last column.
 
 ## 8. Reading order for people
