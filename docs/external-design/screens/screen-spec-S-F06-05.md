@@ -6,7 +6,7 @@
 | Screen name       | Log list with filters                                                                                                    |
 | Actor             | Admin                                                                                                                    |
 | Priority          | Could                                                                                                                    |
-| Feature           | F-06 Administration                                                                                                      |
+| Feature           | F-06 System Administration                                                                                                      |
 | Activity diagrams | none: UC-14 has no activity diagram (usage flow: `not needed`)                                                           |
 | Layouts           | Desktop (`768px` and wider, drawn at 1280px, exported 1x) and Mobile (`360–767px`, drawn at 360px, exported 3x = 1080px) |
 | Mockup images     | Section 2 (4 states × 2 layouts, each with a numbered version; Success is not applicable)                                |
