@@ -81,4 +81,5 @@ The rules below consolidate business constraints currently stated or assumed in 
 | BR-13 | Check the user's session token and role permissions on every request. | 
 | BR-14 | An Admin may assign only roles within the Admin's permitted scope. Replacing an account's role also replaces its permissions; permissions from the previous role shall no longer apply. | 
 | BR-15 | Only an Active account may be selected for role assignment. | 
+| BR-16 | An Admin may not deactivate their own account, and the system shall refuse to deactivate the last Active Admin account. |
 
