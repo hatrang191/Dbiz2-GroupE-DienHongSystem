@@ -72,7 +72,7 @@ Which elements appear in which state:
 | State | Elements shown |
 |---|---|
 | Default | 1–14 |
-| Empty | 1–9, 13 and 14. The role is not chosen yet, so #10–#12 are hidden |
+| Empty | 1–9, 13 and 14. The role is not chosen yet, so #10–#12 shown in create and edit mode when the role is Người nhà; in edit mode a chip can be added or removed, at least one stays. |
 | Loading | 1–14. #14 reads "Đang lưu…" and is disabled |
 | Error | 1–11, 13, 14 and 15. #15 appears under #5 and under #11. #12 is hidden (no resident chosen) |
 | Success | 1–10, 12, 16 and 17. #13, #14 and #11 are hidden; the form shows the saved values |
@@ -139,7 +139,7 @@ Which elements appear in which state:
 | #   | Question                                                                                                                                                                 | Blocking? | Status                                                                                                                                                                                                |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | [NEEDS CLARIFICATION: Are there password rules (minimum length), a message for an empty full name, and a message when the connection fails while saving? None is drawn.] | No        | Open. Default: only "not empty" for the password; "Enter the full name." as for residents; a network failure shows "Not saved yet. Check your connection and try again."                              |
-| 2   | [NEEDS CLARIFICATION: Which residents can be linked? May one resident have several family accounts, and can the links of an existing family account be changed later?]   | No        | Open. Default: all residents of the Resident Profile; a resident may have several family accounts; changing links after creation is not in Release 1 (FR-06-06 covers name, phone and password only). |
+| 2   | [NEEDS CLARIFICATION: Which residents can be linked? May one resident have several family accounts, and can the links of an existing family account be changed later?]   | No        | Open. Default: all residents of the Resident Profile; a resident may have several family accounts; changing links after creation is is allowed in edit mode (FR-06-05, FR-06-06)|
 
 ---
 
