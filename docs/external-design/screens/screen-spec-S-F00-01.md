@@ -29,7 +29,7 @@ Every number in the numbered images is the **#** of the element inventory in sec
 | Empty | ![desktop empty](img/S-F00-01-desktop-empty-numbered.png) | ![mobile empty](img/S-F00-01-mobile-empty-numbered.png) |
 | Loading | ![desktop loading](img/S-F00-01-desktop-loading-numbered.png) | ![mobile loading](img/S-F00-01-mobile-loading-numbered.png) |
 | Error | ![desktop error](img/S-F00-01-desktop-error-numbered.png) | ![mobile error](img/S-F00-01-mobile-error-numbered.png) |
-| Success | Not drawn: the session starts and the home screen of the role opens at once, with no confirmation screen (section 4) | Not drawn (same reason) |
+| Success | Not applicable: the session starts and the home screen of the role opens at once, with no confirmation screen (section 4) | Not applicable (same reason) |
 
 Plain (un-numbered) images:
 
