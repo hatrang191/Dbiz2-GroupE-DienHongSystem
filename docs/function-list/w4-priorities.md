@@ -30,7 +30,7 @@ Lesson 5 (block W4). Cut by lowering priority, never by lowering estimates. Ever
 | F-03 | FR-03-09 | Receive alert notice (family) | Should | Must | R1: Telling families quickly when something dangerous happens is a main purpose of Dien Hong. Without it, families only find out when they open the app or someone calls them. | 16.6 | 4.780.000 |
 | F-03 | FR-03-10 | Send closed notice to family | Could | Could |  | 8.0 | 2.400.000 |
 | F-03 | FR-03-11 | Skip or retry family push | Should | Could | R3: The family still gets the first notice without this. Skipping or retrying the push only makes it more reliable, so it can be dropped if time runs out. | 3.4 | 1.020.000 |
-| F-04 | FR-04-01 | Verify family access to resident (non-functional) | Must | Must |  | 5.4 | 1.420.000 |
+| F-04 | FR-04-01 | Verify family access and list linked residents (non-functional) | Must | Must |  | 5.4 | 1.420.000 |
 | F-04 | FR-04-02 | View resident's condition | Should | Must | R1: Seeing the resident's current condition is the main daily reason families use the app; a phone call to the nursing home cannot replace it for every family. | 5.4 | 1.420.000 |
 | F-04 | FR-04-03 | Chat with nurse | Should | Should |  | 8.8 | 2.440.000 |
 | F-04 | FR-04-04 | Chat with family | Should | Should |  | 5.4 | 1.420.000 |
