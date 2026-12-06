@@ -125,13 +125,6 @@ From the Screen List.
 | Related sequence diagram uses the same names and FR IDs; its alt fragments appear here as decisions | Pass (SD-UC-08 v3: same names, FR-04-01 and FR-04-02; its two alt fragments are `d3` and `d2` here) |  |  |
 | AI critic prompt run, findings resolved or logged as open questions | To rerun on v0.4 |  |  |
 
-## Change log
-
-| Version | Change | Why |
-| --- | --- | --- |
-| v0.3 | Added the second link check on every condition request (`s4`, `d3`, `s6`) | The list on the home screen can go out of date, and a request can be changed on the device |
-| v0.4 | Removed the decision "Access verified?" (`d1`) with `s2`, `s3` and `a3`; `s0` now reads and shows the linked residents; after a refused request the screen reloads (SR-007 of S-F04-02); closed Q3; added Q4; rewrote the acceptance tests | A family account always has a linked resident (FR-06-04), so the list cannot be empty; the session and role check belongs to ADR-003 and is not drawn in any other activity diagram |
-
 ## Notes for the integrator: changes needed in other files
 
 An action that cannot be traced is a missing FR. These are the changes v0.4 needs elsewhere.
