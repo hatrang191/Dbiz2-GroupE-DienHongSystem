@@ -22,8 +22,8 @@ Decisions are recorded as ADRs in [`adr/`](adr/).
 | SyR-07 | The system shall let the Residents' Family view the current condition of their resident. |  StR-05 | UC-08 |
 | SyR-08 | The system shall let the Residents' Family and the Nurses exchange messages. |  StR-07 | UC-09 |
 | SyR-09 | The system shall let the BOD view reports. | StR-09 | UC-10 |
-| SyR-10 | The system shall let the Admin set up accounts and assign role-based permissions. | UC-11, UC-12 |
-| SyR-11 | The system shall let the Admin monitor the radar status and view access and action logs. | UC-13, UC-14 |
+| SyR-10 | The system shall let the Admin set up accounts and assign role-based permissions. | none | UC-11, UC-12 |
+| SyR-11 | The system shall let the Admin monitor the radar status and view access and action logs. | none | UC-13, UC-14 |
 
 Every stakeholder requirement StR-01 to StR-09 is covered by at least one system requirement.
 SyR-10 and SyR-11 come from the Admin flow `ADM -> DH` of the CVCA, which has no stakeholder
