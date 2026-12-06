@@ -104,7 +104,7 @@ Which elements appear in which state:
 | SR-003  | The screen displays the current condition from the selected resident's most recent saved Resident Condition Record, together with that record's date and time. Earlier records remain unchanged; this screen only reads the record. | FR-04-02, BR-04, FR-02-03, SD-UC-08                   |
 | SR-004  | If no condition has been recorded for the selected resident, the screen displays the information message instead of an empty or misleading condition value.                                                                         | FR-04-02, AD-UC-08                                    |
 | SR-005  | The family member cannot create, edit or delete a condition record from this screen.                                                                                                                                                | UC-08, AD-UC-08                                       |
-| SR-006  | A failed condition-fetch request must not be presented as a current condition. The **Tải lại** action retries the read request for the currently selected resident. 
+| SR-006  | A failed condition-fetch request must not be presented as a current condition. The **Tải lại** action retries the read request for the currently selected resident.                                                                 | Error state; clarification required (section 9) |
 | SR-007  | If a condition request is refused (link not valid), the screen returns no data and reloads as on opening: it lists the linked residents again and shows the first one. No message is shown. | FR-04-01, BR-12, AD-UC-08 s6 |
 
 ## 7. Linked requirements
