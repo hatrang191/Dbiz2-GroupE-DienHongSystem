@@ -27,7 +27,7 @@ Sources swept, one diagram per pass: [Use Case](../use-case/use-case-diagram.md)
 | F-03 | FR-03-09 | Receive alert notice (family) | Residents' Family | WHEN a new alert is dangerous (BR-05: severity High) and its resident has at least one linked family member, the system SHALL send one first notice to every linked family account as a push notice to their phone. | UC: UC-07; BR-05, BR-06, BR-11 | Should | EO |
 | F-03 | FR-03-10 | Send closed notice to family | Residents' Family | WHEN an alert whose first notice was delivered is closed, the system SHALL send one closed notice with the outcome to the linked family accounts. | UC: UC-07; BR-07 | Could | EO |
 | F-03 | FR-03-11 | Skip or retry family push | System | IF the resident of a dangerous alert has no linked family member, THEN the system SHALL skip the push. IF a push to the family fails, THEN the system SHALL retry it up to 3 times, 1 minute apart, and then log the failure. | UC: UC-07; BR-08, BR-09 | Should | NC |
-| F-04 | FR-04-01 | Verify family access to resident (non-functional) | System | IF the family member's access to the selected resident cannot be verified, THEN the system SHALL deny the request with an access-denied message. | UC: UC-08; BR-12 | Must | NC |
+| F-04 | FR-04-01 | Verify family access and list linked residents (non-functional) | System | WHEN a family member signs in, the system SHALL verify their access and list only the residents linked to their account. IF a request for a resident's condition is not linked to the account, THEN the system SHALL refuse it and return no data. | UC: UC-08; BR-12 | Must | NC |
 | F-04 | FR-04-02 | View resident's condition | Residents' Family | WHEN a family member selects one of their linked residents, the system SHALL display the current condition of that resident. IF no condition has been recorded for that resident, THEN the system SHALL tell the family member that no condition has been recorded yet. | UC: UC-08; BR-04 | Should | EQ |
 | F-04 | FR-04-03 | Chat with nurse | Residents' Family | WHEN a family member sends a message, the system SHALL deliver it to the nurses and store it. | UC: UC-09 | Should | EI |
 | F-04 | FR-04-04 | Chat with family | Nurse | WHEN a nurse sends a message to a family member, the system SHALL deliver it to that family account and store it. | UC: UC-09 | Should | EI |
@@ -82,8 +82,8 @@ Sources swept, one diagram per pass: [Use Case](../use-case/use-case-diagram.md)
 | FR-03-10-BE | FR-03-10 | BE | Trigger closed notice on alert closure | S | 4 | Yes | No |
 | FR-03-10-INT | FR-03-10 | INT | Send closed notice through push service | S | 4 | Yes | No |
 | FR-03-11-BE | FR-03-11 | BE | Rule: skip push without linked family; retry a failed push, then log | S | 4 | Yes | No |
-| FR-04-01-FE | FR-04-01 | FE | Message: access denied (family screens) | S | 4 | Yes | No |
-| FR-04-01-BE | FR-04-01 | BE | Check family-to-resident link on every request | S | 4 | Yes | Yes |
+| FR-04-01-FE | FR-04-01 | FE | Home screen: list of linked residents only | S | 4 | Yes | No |
+| FR-04-01-BE | FR-04-01 | BE | Check family-to-resident link at sign-in and on every condition request | S | 4 | Yes | Yes |
 | FR-04-02-FE | FR-04-02 | FE | Screen: resident condition (family) | S | 4 | Yes | No |
 | FR-04-02-BE | FR-04-02 | BE | API: read condition for linked resident | S | 4 | Yes | No |
 | FR-04-03-FE | FR-04-03 | FE | Screen: chat with nurse (family) | S | 4 | Yes | No |
