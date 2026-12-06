@@ -151,7 +151,7 @@ Filled in during Lesson 8, from the Screen List.
 | 5 | [NEEDS CLARIFICATION: How many retries is [n], and how long does the system wait between two retries?] | Yes | [n] = 3, 1 minute between retries [assumed] |
 | 6 | [NEEDS CLARIFICATION: Do the skip and retry rules of FR-03-11 also apply to the closed notice?] | No | Yes, same rules (not drawn separately) |
 | 7 | [NEEDS CLARIFICATION: If the resident has several linked members and the push fails for only one, is it retried for that member only?] | No | Yes, only for the member whose push failed |
-| 8 | [NEEDS CLARIFICATION: Where is the failed push logged, and does the failed-push log appear in UC-13 View access and action logs?] | No | In the same log as the failed alert of FR-03-05 |
+| 8 | [NEEDS CLARIFICATION: Where is the failed push logged, and does the failed-push log appear in UC-14 View access and action logs?] | No | In the same log as the failed alert of FR-03-05 |
 
 ## 7. Verification log
 
