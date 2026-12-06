@@ -31,7 +31,7 @@ Screen ID pattern: `S-<feature>-<nn>`. Shared screens use `S-F00-<nn>`.
 |---|---|---|
 | Real-time alert pop-up | Any signed-in nurse screen: S-F01-01, S-F01-02, S-F02-01, S-F02-02, S-F03-01, S-F04-01 (opened by the system) | Shows a new or repeated alert, Notify nurses, count 1 and Notify nurses again, add 1 to count (`AD-UC-06` s2, s5): the resident, location and time, with sound (FR-03-02); "Acknowledge" (FR-03-03, FR-03-04) |
 | Close alert with outcome | S-F03-01 | Handle and report outcome, then Close alert (`AD-UC-06` n2, s6); the outcome is a real event or a false alarm (FR-03-06) |
-| Deactivate account | S-F06-01, after Select an active account to deactivate (`AD-UC-11` A5) | Does Admin confirm the deactivation? (`AD-UC-11` D6, FR-06-07): [Yes] goes on to Deactivate account (S8); [No] ends the flow and nothing is deactivated |
+| Deactivate account | S-F06-01, after Select an active account to deactivate (`AD-UC-11` A5) | Does Admin confirm the deactivation? (`AD-UC-11` D6, FR-06-07): [Yes] goes on to Deactivate account (S7); [No] ends the flow and nothing is deactivated |
 
 ## What is deliberately not a screen
 
