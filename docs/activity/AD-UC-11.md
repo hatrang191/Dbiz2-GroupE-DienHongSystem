@@ -10,10 +10,10 @@
 | Inputs (L3-L5)         | Context Diagram (Admin ↔ Dien Hong system: user accounts, role permissions) · Use Case Diagram ("Set up accounts") · Sequence: SD-UC-11 · W1 rows FR-06-01, FR-06-03, FR-06-04, FR-06-05, FR-06-06, FR-06-07, FR-06-08                                                                                                                                                                                                          |
 | Trigger                | The Admin submits a request to create a new account, change the information of an existing account, or deactivate an account                                                                                                                                                                                                                                                                                                                 |
 | Preconditions          | The Admin is signed in. For a family account, the resident already exists (UC-01). For edit and deactivate, the account exists and is Active.                                                                                                                                                                                                                                                                                    |
-| Success end state      | Create: one new account exists with the name, role and credentials that were entered; a family account is also linked to the selected resident. Edit: the account holds the changed information, with its role and links unchanged. Deactivate: the account is Inactive, its open sessions are ended and it can no longer sign in. In every case the action is recorded in the action log and the Admin has seen a confirmation. |
+| Success end state      | Create: one new account exists with the name, role and credentials that were entered; a family account is also linked to the selected resident. Edit: the account holds the changed information and links, with its role unchanged. Deactivate: the account is Inactive, its open sessions are ended and it can no longer sign in. In every case the action is recorded in the action log and the Admin has seen a confirmation. |
 | Failure end state      | Nothing is created, changed or deactivated; the Admin is told why (no permission, or the information was invalid and the operation was cancelled).                                                                                                                                                                                                                                                                               |
 | FRs covered            | FR-06-01, FR-06-03, FR-06-04, FR-06-05, FR-06-06, FR-06-07, FR-06-08                                                                                                                                                                                                                                                                                                                                                                    |
-| Business rules applied | BR-13                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Business rules applied | BR-13, BR-16                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Version / status       | v0.2                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Author                 | Le Thi Thuy Linh                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
@@ -25,8 +25,8 @@ swimlane-beta TB
     start@{ shape: sm-circ }
     A1("A1: Request account management and choose an operation")
     A2("A2: Provide account information and, for a family account, the resident or residents to link")
-    A4("A4: Select an active account and provide the changes")
-    A5("A5: Select an active account to deactivate")
+    A4("A4: Select an active account and provide the changes (for a family account, also the linked residents)")
+    A5("A5: Select an active account to deactivate (not the Admin's own account)")
     A3("A3: Adjust account information")
     D3{"D3: Continue creating or editing the account? [FR-06-04]"}
     D6{"D6: Does Admin confirm the deactivation? [FR-06-07]"}
@@ -40,8 +40,10 @@ swimlane-beta TB
     S2("S2: Identify and report information errors [FR-06-04]")
     D5{"D5: Is this a new account?"}
     S3("S3: Create and save new account, with its resident links for a family account [FR-06-01, FR-06-05]")
-    S5("S5: Save the changed information [FR-06-06]")
-    S7("S7: Deactivate account")
+    S5("S5: Save the changed information and resident links [FR-06-06, FR-06-05]")
+    S7("S7: Deactivate account [FR-06-07]")
+    D7{"D7: Is it the last Active Admin? [FR-06-07]"}
+    S8("S8: Refuse the deactivation [FR-06-07, BR-16]")
     M2{" "}
     S6("S6: Record the action in the action log [FR-06-08]")
     S4("S4: Confirm that the operation is complete [FR-06-01, FR-06-06, FR-06-07]")
@@ -56,7 +58,9 @@ swimlane-beta TB
   D4 -->|"[Edit]"| A4 --> M1
   D4 -->|"[Deactivate]"| A5 --> D6
   D6 -->|"[No]"| stop1
-  D6 -->|"[Yes]"| S7 --> O2 --> M2
+  D6 -->|"[Yes]"| D7
+  D7 -->|"[Yes]"| S8 --> stop1
+  D7 -->|"[No]"| S7 --> O2 --> M2
   M1 --> D2
   D2 -->|"[No]"| S2 --> D3
   D2 -->|"[Yes]"| D5
@@ -90,7 +94,7 @@ Reading notes:
 | D4   | Decision    | Which operation did Admin choose?                                                                                             | FR-06-01, FR-06-06, FR-06-07 (routing) |
 | A2   | Action      | Provide account information and, for a family account, the resident or residents to link                                      | FR-06-01, FR-06-05                     |
 | A4   | Action      | Select an active account and provide the changes (name, contact information or a new password)                                | FR-06-06                               |
-| A5   | Action      | Select an active account to deactivate                                                                                        | FR-06-07                               |
+| A5   | Action      | Select an active account to deactivate (not the Admin's own account)                                                                                      | FR-06-07                               |
 | D6	 | Decision	   | Does Admin confirm the deactivation?	                                                                                         | FR-06-07 
 | M1   | Merge       | (no text)                                                                                                                     | n/a                                    |
 | D2   | Decision    | Is the information complete and valid (a family account needs a resident), and is the identifier not used by another account? | FR-06-04, FR-06-05                     |
@@ -133,6 +137,7 @@ One row per outgoing branch of every decision. DBIZ3 turns each row into at leas
 | D4 \[Edit\] → D2 \[No\] → D3 \[Yes\] → A3 → M1 → D2 | the Admin clears the name of "nurse03" and submits | the Admin chooses to continue and enters the name "Lê Thị Hoa" | the error "Enter the full name." is reported and nothing is saved; the corrected submission goes from A3 through M1 back to D2, is validated again and is then saved |
 | D1 [Yes] → D4 [Deactivate] → D6 [Yes]                                     | the active account "nurse03" belongs to a Nurse who left, and has one open session                                                                       | the Admin deactivates the account                                     | the Account is in state Inactive, the open session is ended, a later sign-in or request with "nurse03" is rejected, the account data and history are kept, the action is recorded, and a confirmation is shown        |
 | D4 [Deactivate] → D6 [No]                                     | the active account “nurse03” has one open session                                                                       | the Admin selects it for deactivation and does not confirm                                     | the account stays Active, the session stays open, nothing is recorded in the action log, and the flow ends        |
+| D6 [Yes] → D7 [Yes] | "admin01" is the only Active Admin | another Admin selects it and confirms | the deactivation is refused, the account stays Active, nothing is logged |
 
 ## 4. Object states used
 
@@ -162,9 +167,9 @@ Filled in during Lesson 8, from the Screen List.
 | 3   | [NEEDS CLARIFICATION: should rejected requests and invalid submissions be stored, for example in an attempt log?] | No        | No. Only `Active` and `Inactive` are stored on the account, and the diagram shows only those states. |
 | 4   | [NEEDS CLARIFICATION: can one family account be linked to more than one resident?]                                | No        | No limit.                                                                                            |
 | 5   | [NEEDS CLARIFICATION: can the Admin reactivate an Inactive account?]                                              | No        | No. If the person returns, the Admin creates a new account with a new identifier.                    |
-| 6   | [NEEDS CLARIFICATION: can an edit change the residents linked to a family account?]                               | No        | No.                                                                                                  |
+| 6   | [NEEDS CLARIFICATION: can an edit change the residents linked to a family account?]                               | No        | Yes. On edit, the Admin can add or remove residents linked to a Residents' Family account; at least one resident must stay linked (FR-06-04). The role is still changed only in UC-12.                                                                                |
 | 7   | [NEEDS CLARIFICATION: can the Admin edit an Inactive account?]                                                    | No        | No. Only Active accounts are offered in A4 and A5.                                                   |
-
+| 8 | [NEEDS CLARIFICATION: may an Admin deactivate their own account or the last Active Admin?] | No | No. A5 never offers the Admin's own account; the system refuses the last Active Admin (BR-16). |
 
 ## 7. Verification log
 
