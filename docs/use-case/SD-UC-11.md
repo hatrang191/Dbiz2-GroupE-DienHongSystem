@@ -53,7 +53,7 @@ sequenceDiagram
       W-->>A: show errors
     else changes valid
       Note over S,D: one transaction: changes, links and log entry are saved together or not at all
-      S->>D: save changes; for a Residents' Family account replace its resident links with the selected residents (FR-06-05); role unchanged
+      S->>D: save changes, for a Residents' Family account replace its resident links with the selected residents (FR-06-05), role unchanged
       S->>D: write action log entry: admin, account, edited, time (FR-06-08)
       S-->>W: account updated
     end
