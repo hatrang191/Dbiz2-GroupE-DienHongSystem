@@ -8,16 +8,16 @@
 |---|---|
 | Discount rate (hurdle rate) | 10% per year |
 | Evaluation horizon | 4 years |
-| Annual running cost | Must: 12,000,000 · Base: 14,000,000 · Optimistic: 15,000,000 VND/year (hosting, database, backups, notification services, maintenance and support) |
-| Contingency | 10% of the Must cost = 3,928,000 VND, same in every scenario |
+| Annual running cost | Must: 12,000,000 · Base: 14.000.000 · Optimistic: 15.000.000 VND/year (hosting, database, backups, notification services, maintenance and support) |
+| Contingency | 10% of the Must cost = 3.928.000 VND, same in every scenario |
 | Estimated operating scale | 60 residents · 15 nurses |
-| Staff time value | 50,000 VND/hour |
-| Steady-state annual benefit | Must: 52,000,000 · Should: 8,580,000 · Could: 2,860,000 VND |
+| Staff time value | 50.000 VND/hour |
+| Steady-state annual benefit | Must: 52.000.000 · Should: 8.580.000 · Could: 2.860.000 VND |
 | Adoption ramp-up (share of steady-state benefit) | Year 1: 60% · Year 2: 85% · Year 3 to 4: 100% |
 
 Where the benefit comes from (team estimates, to be validated with the care facility): reduced time spent managing resident records, updating resident information and handling alerts (Must), based on an estimated 15 minutes saved per resident per week and an additional 5 staff hours saved per week; reduced manual follow-up and faster access to resident profiles and condition history (Should), estimated at an additional 3.3 staff hours saved per week; and improved administrative efficiency through optional dashboard and reporting functions (Could), estimated at an additional 1.1 staff hours saved per week. The calculation assumes 60 residents, 15 nurses, a staff time value of 50,000 VND/hour and 52 weeks per year.
 
-Benefits are treated as estimated operational savings and staff time value, not direct sales revenue. Must benefits are 1,040 hours × 50,000 VND = 52,000,000 VND/year. Should adds 3.3 × 52 × 50,000 = 8,580,000 VND/year; Could adds 1.1 × 52 × 50,000 = 2,860,000 VND/year.
+Benefits are treated as estimated operational savings and staff time value, not direct sales revenue. Must benefits are 1,040 hours × 50.000 VND = 52.000.000 VND/year. Should adds 3.3 × 52 × 50.000 = 8.580.000 VND/year; Could adds 1.1 × 52 × 50.000 = 2.860.000 VND/year.
 
 ## 2. Scenario baseline
 
@@ -27,7 +27,7 @@ Benefits are treated as estimated operational savings and staff time value, not 
 | Base: Must + Should | Must + Should | 55.340.000 | 3.928.000 | 59.268.000 |
 | Optimistic: full scope | Must + Should + Could | 65.600.000 | 3.928.000 | 69.528.000 |
 
-Build costs follow the W2 headline figures: Must only = 39,280,000 VND; Must + Should = 55,340,000 VND; full scope = 65,600,000 VND. The contingency is 10% of the Must-only cost and is included once in Year 0 for each scenario. No additional 20% contingency is added to the Could pool.
+Build costs follow the W2 headline figures: Must only = 39.280.000 VND; Must + Should = 55.340.000 VND; full scope = 65.600.000 VND. The contingency is 10% of the Must-only cost and is included once in Year 0 for each scenario. No additional 20% contingency is added to the Could pool.
 
 ## 3. Cash flow by scenario
 
