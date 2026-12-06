@@ -44,11 +44,11 @@ sequenceDiagram
       S-->>W: account created
     end
   else edit an Active account (FR-06-06)
-    A->>W: select account, change information, submit
+    A->>W: select account, change information or linked residents, submit
     W->>S: update account(account ID, changes)
     S->>D: read other accounts with the same identifier
     D-->>S: existing account or none
-    alt incomplete or invalid changes, or identifier already used by another account (FR-06-04)
+    alt incomplete or invalid changes, identifier already used by another account, or family account left with no resident (FR-06-04)
       S-->>W: rejected: each error reported, nothing saved, no log entry
       W-->>A: show errors
     else changes valid
