@@ -222,7 +222,7 @@ the only check: the API Server checks the role on every request (ADR-003).
 | S-F03-01 Alert list | list page: table, newest first | cards, newest first |
 | S-F03-02 Alert notice and closed notice (family) | column 600px wide, centred | full screen |
 | S-F04-01 Nurse chat with family | two panes: conversations, then the thread | conversation list, then the thread |
-| S-F04-02 Resident condition (family) | column 600px wide, centred | full screen; resident switcher on top when more than one resident is linked |
+| S-F04-02 Resident condition (family) | column 600px wide, centred | full screen; resident switcher on top |
 | S-F04-03 Chat with nurse | column 600px wide, centred | full screen thread |
 | S-F05-01 Report with period filter | filter bar + 3 figure cards | filter bar + stacked figures |
 | S-F06-01 Account management | list page: table | cards |
@@ -305,7 +305,6 @@ kept from v1, so a mistyped field never looks like an emergency. Pink never mark
 |---|---|---|
 | Sign-in refused (FR-00-01) | what happened + what to do | "The account or password is not correct, or the account is no longer active. Try again or contact the Admin." |
 | Access denied (FR-06-03) | what happened + where you are now | "You do not have access to that function. You are back on your home screen." |
-| Resident not linked (FR-04-01) | what happened | "You can only see the residents linked to your account." |
 | Invalid resident details (FR-01-01, FR-01-02) | field + what to do | "Enter the full name." |
 | Condition rejected (FR-02-01) | why + what to do | "The condition is empty. Enter the condition and save again." |
 | Condition saved (FR-02-02) | what happened | "Condition saved for Nguyễn Văn An · Room 204." |
