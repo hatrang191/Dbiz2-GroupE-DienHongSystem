@@ -12,7 +12,7 @@ Decisions are recorded as ADRs in [`adr/`](adr/).
 ## 1. System requirements
 
 | ID | System requirement | From StR (CVCA) | From UC |
-|---|---|---|
+|---|---|---|---|
 | SyR-01 | The system shall let the Receptionist create a resident profile and update resident information. |  StR-08 | UC-01, UC-02 |
 | SyR-02 | The system shall let a Nurse view a resident's profile and condition history. |  StR-01, StR-04 | UC-03, UC-04 |
 | SyR-03 | The system shall let a Nurse record a resident's condition. |  StR-03 |  UC-05 |
