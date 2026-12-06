@@ -49,7 +49,7 @@ Screen ID pattern: `S-<feature>-<nn>`. Shared screens use `S-F00-<nn>`.
 | Log failed alert (`AD-UC-06` s10) | Runs after the time event 1 min after notice when 3 notices were sent, no user interface (`AD-UC-06` t1, d3, FR-03-05) |
 | Send first notice to family, once per alert; Send closed notice to family, once (`AD-UC-07` s3, s9) | Sent by the system; the family does Receive first notice and Receive closed notice on S-F03-02 (`AD-UC-07` fam1, fam2, FR-03-09, FR-03-10) |
 | Skip push; Retry push, add 1 to retry count; Log failed push (`AD-UC-07` s11, s13, s12) | No user interface (FR-03-11) |
-| Deny the request with an access-denied message (`AD-UC-08` s2) | Error state of S-F04-02 (FR-04-01) |
+| Show only the linked residents at sign-in (`AD-UC-08` s0, s2); refuse a condition request for an unlinked resident with no data (`AD-UC-08` s6) | Home list of S-F04-02 (FR-04-01) |
 | Tell the family member that no condition has been recorded yet (`AD-UC-08` s3) | State of S-F04-02 when no condition is recorded (`AD-UC-08` d2 [none recorded], FR-04-02) |
 | Add message to conversation with the nurses; Add message to conversation with that family (`AD-UC-09` s1, s2) | Success state of S-F04-03 and S-F04-01 (FR-04-03, FR-04-04) |
 | Reject request (`AD-UC-11` S1); Reject request due to insufficient permission (`AD-UC-12` S1, `AD-UC-13` S1) | Refused request: the user returns to the home screen of their role with an access-denied message (FR-06-03) |
