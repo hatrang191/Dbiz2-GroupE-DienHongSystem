@@ -110,7 +110,6 @@ From the Screen List.
 | 1 | [NEEDS CLARIFICATION: how can the system know if the family access is valid or not?] | No | Resolved: access to a resident is valid when the resident is linked to the family account (BR-12). The list in `s0` shows only linked residents, and `s4` checks the link again on every condition request. Session and role are checked on every request (ADR-003). |
 | 2 | [NEEDS CLARIFICATION: what must the family see when no condition has been recorded for the selected resident yet? FR-04-02 only describes a resident with a condition.] (`d2`, `s5`) | No | Resolved: FR-04-02 tells the family member that no condition has been recorded yet (Empty state of S-F04-02). |
 | 3 | [NEEDS CLARIFICATION: what does the home screen show when the account has no linked residents?] | No | Resolved: this cannot happen. A family account cannot be saved without at least one linked resident, on create or on edit (FR-06-04, S-F06-02 SR-003, AD-UC-11 Q6). |
-| 4 | [NEEDS CLARIFICATION: if a later release lets the nursing home remove or discharge a resident, what happens to a family account whose only link is that resident?] | No | Open, not in Release 1 (no function removes a resident). Proposed: deactivate that family account, so the rule of question 3 still holds. |
 
 ## 7. Verification log
 
@@ -139,10 +138,9 @@ An action that cannot be traced is a missing FR. These are the changes v0.4 need
 
 | File | Item | Change |
 | --- | --- | --- |
-| W1 | FR-04-01 | Keep the name. New text: "WHEN a family member opens the home screen, the system SHALL list only the residents linked to their account. IF a request for a resident's condition is not linked to the account, THEN the system SHALL refuse it and return no data." |
-| W1 | FR-04-01-BE | "Read the linked residents of the session's account; check the family-to-resident link on every condition request" |
-| S-F04-02 | Section 6, section 9 | Add SR-007 ("If a condition request is refused, the screen returns no data and reloads as on opening: it lists the linked residents again and shows the first one. No message is shown."). Close Q2 as in Q3 above. No state changes. |
-| Screen List | Activity-to-screen table | `s0, s2` becomes `s0`; the no-condition row cites `s5`, not `s3`. |
+| W1 | FR-04-01 | Keep the name. New text: "WHEN a family member opens the home screen, the system SHALL list only the residents linked to their account. IF a request for a resident's condition is not linked to the account, THEN the system SHALL refuse it and return no data." (Done) |
+| W1 | FR-04-01-BE | "Read the linked residents of the session's account; check the family-to-resident link on every condition request" (Done) |
+| S-F04-02 | Section 6, section 9 | Add SR-007 ("If a condition request is refused, the screen returns no data and reloads as on opening: it lists the linked residents again and shows the first one. No message is shown."). No state changes. (Done) |
 | Activity index | UC-08 row | Rules: BR-12 for the link check (not BR-04). |
 
 ---
