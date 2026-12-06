@@ -52,19 +52,25 @@ sequenceDiagram
       S-->>W: rejected: each error reported, nothing saved, no log entry
       W-->>A: show errors
     else changes valid
-      Note over S,D: one transaction: changes and log entry are saved together or not at all
-      S->>D: save changes, role and linked residents unchanged
+      Note over S,D: one transaction: changes, links and log entry are saved together or not at all
+      S->>D: save changes; for a Residents' Family account replace its resident links with the selected residents (FR-06-05); role unchanged
       S->>D: write action log entry: admin, account, edited, time (FR-06-08)
       S-->>W: account updated
     end
   else deactivate an Active account (FR-06-07)
     A->>W: select account, confirm deactivation
     W->>S: deactivate account(account ID)
-    Note over S,D: one transaction: status, sessions and log entry are saved together or not at all
-    S->>D: set account to Inactive, keep account data and history
-    S->>D: end every open session of the account
-    S->>D: write action log entry: admin, account, deactivated, time (FR-06-08)
-    S-->>W: account deactivated
+    S->>D: read the role of the account and the number of Active Admin accounts
+    D-->>S: role, number of Active Admins
+    alt account is the last Active Admin (FR-06-07, BR-16)
+      S-->>W: rejected: last Active Admin, nothing saved, no log entry
+    else account is not the last Active Admin
+      Note over S,D: one transaction: status, sessions and log entry are saved together or not at all
+      S->>D: set account to Inactive, keep account data and history
+      S->>D: end every open session of the account
+      S->>D: write action log entry: admin, account, deactivated, time (FR-06-08)
+      S-->>W: account deactivated
+    end
   end
   W-->>A: result
 ```
@@ -81,3 +87,4 @@ Notes:
   does not check the status again.
 - After deactivation, FR-06-07 makes the system reject any later sign-in or request made with the account, so those checks are not repeated here.
 - Changing the role of an existing account is UC-12 (FR-06-02), not UC-11.
+- The Web App never offers the Admin's own account for deactivation (AD-UC-11 A5); the API Server still refuses the last Active Admin (BR-16).
