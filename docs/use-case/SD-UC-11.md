@@ -62,7 +62,7 @@ sequenceDiagram
     W->>S: deactivate account(account ID)
     S->>D: read the role of the account and the number of Active Admin accounts
     D-->>S: role, number of Active Admins
-    alt account is the last Active Admin (FR-06-07, BR-16)
+    alt account is the last Active Admin (FR-06-07)
       S-->>W: rejected: last Active Admin, nothing saved, no log entry
     else account is not the last Active Admin
       Note over S,D: one transaction: status, sessions and log entry are saved together or not at all
