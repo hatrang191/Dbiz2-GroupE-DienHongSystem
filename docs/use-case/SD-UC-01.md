@@ -22,7 +22,7 @@ sequenceDiagram
   API->>API: Check session token and role permission
   API->>API: Validate resident details (FR-01-01)
 
-  alt Details are invalid (BR-01-02)
+  alt Details are invalid 
     API-->>W: Validation errors (FR-01-01)
     W-->>REC: Display validation errors
     REC->>W: Correct details and submit again
@@ -32,7 +32,7 @@ sequenceDiagram
   end
 
   alt Details are valid
-    API->>API: Generate unique resident ID (FR-01-01, BR-01-01)
+    API->>API: Generate unique resident ID (FR-01-01)
     API->>DB: Save Resident Profile with resident ID
     DB-->>API: Profile saved
     API-->>W: Created Resident Profile
