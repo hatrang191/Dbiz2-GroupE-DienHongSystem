@@ -13,7 +13,7 @@
 | Success end state | The selected account holds the assigned role and only the permissions that come with it; the permissions of the previous role no longer apply. The change takes effect on the account's next request, with no sign-out needed. The Admin has seen a confirmation. The action is recorded in the action log.|
 | Failure end state | No role is changed; the Admin is told why (not enough permission, or the request is outside the permitted scope). |
 | FRs covered | FR-06-02, FR-06-03, FR-06-08 |
-| Business rules applied | BR-13, BR-14, BR-15 |
+| Business rules applied | BR-13, BR-14, BR-15, BR-17 |
 | Version / status | v0.2 · Done |
 | Author | Le Thi Thuy Linh |
 
@@ -67,8 +67,8 @@ Reading notes:
 | M1 | Merge | (no text) | n/a |
 | S6 | Action | Identify current role and the roles Admin is allowed to assign | FR-06-02, FR-06-03 |
 | A3 | Action | Select role and confirm request | FR-06-02 |
-| D2 | Decision | Is the role assignment request within Admin's permissions? | FR-06-02, BR-14 |
-| S5 | Action | Reject role assignment request outside the permitted scope | FR-06-02, BR-14 |
+| D2 | Decision | Is the role assignment request within Admin's permissions? | FR-06-02, BR-14, BR-17 |
+| S5 | Action | Reject role assignment request outside the permitted scope | FR-06-02, BR-14, BR-17 |
 | S2 | Action | Replace the account's current role and permissions with the selected role and its permissions | FR-06-02 |
 | O1 | Object node | Role [Authorized] | FR-06-02 (state value) |
 | S7 | Action | Record the action in the action log | FR-06-08 |
@@ -109,6 +109,7 @@ Proposed FRs that are not yet in W1:
 | 1   | [NEEDS CLARIFICATION: after a request is rejected as outside the permitted scope (S5), can the Admin pick a different role for the same account?] | No        | Yes: the flow goes from S5 through M1 back to S6 so the Admin can choose again. |
 | 2   | [NEEDS CLARIFICATION: are rejected requests (S1, S5) also recorded in the action log?]                                                            | No        | No. Only completed assignments are recorded (FR-06-08).                         |
 | 3   | [NEEDS CLARIFICATION: can a role be assigned to an Inactive account?] (BR-15)                                                                            | No        | No. Only Active accounts are offered in A1.                                     |
+| 4 | [NEEDS CLARIFICATION: can UC-12 give or remove the role Residents' Family?] | No | No. It is outside the permitted scope (BR-17); the request ends at S5. |
 
 ## 7. Verification log
 
