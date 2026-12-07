@@ -56,7 +56,7 @@ All colours, fonts and corners come from the design tokens in [ui-conventions.md
 | 3 | Required note | "* bắt buộc" on top of the form, `colour/text-primary` (`ui-conventions.md` §3.6) | Same, on top of the form | Static text | Yes | none |
 | 4 | Account summary | Block under the note: full name (bold), then `username` + " · " + phone | Same block, single column | `User Account & Role.full_name`, `username`, `phone` in `4.3.3` dot format (e.g. "nurse03 · 0905.112.233"). Read-only | Yes | formats from `ui-conventions.md` §2 |
 | 5 | Current role | Line "Vai trò hiện tại: " + current role (e.g. "Điều dưỡng"), read-only | Same line | `User Account & Role.role`. After a successful save it shows the new role | Yes | none |
-| 6 | Role options | Field "Vai trò mới *": single-choice list of roles, one option per line. The current role is shown disabled with the tag "Hiện tại". The chosen option is on `colour/pink-light` with a `1px colour/primary` edge | Same list, full width, options at least `44px` tall | Roles the signed-in Admin may assign (e.g. Lễ tân, Điều dưỡng, Người nhà, Ban giám đốc), loaded from the API Server. While loading it shows the text "Đang tải các vai trò bạn được gán…" instead of the options | Yes | Exactly one role must be chosen. If none is chosen on submit, #10 shows "Chọn vai trò." Only roles in the loaded list can be chosen (otherwise S5, see #10) |
+| 6 | Role options | Field "Vai trò mới *": single-choice list of roles, one option per line. The current role is shown disabled with the tag "Hiện tại". The chosen option is on `colour/pink-light` with a `1px colour/primary` edge | Same list, full width, options at least `44px` tall | The roles of the system except the current one (e.g. Lễ tân, Điều dưỡng, Người nhà, Ban giám đốc), loaded from the API Server. While loading it shows the text "Đang tải các vai trò bạn được gán…" instead of the options | Yes | Exactly one role must be chosen. If none is chosen on submit, #10 shows "Chọn vai trò." Only roles in the loaded list can be chosen (otherwise S5, see #10) |
 | 7 | Information banner | Banner (`colour/info-bg`, info icon in `colour/info`) under #6: "Vai trò mới thay thế vai trò hiện tại và toàn bộ quyền của vai trò đó." Always visible | Same banner, under #6 | Static text (FR-06-02, `ui-conventions.md` §5 "Role replaces permissions") | Yes | none |
 | 8 | Hủy | Secondary button, bottom right of the dialog, left of #9 | Secondary button in the fixed bottom bar, left of / above #9 | Cancels without saving | Yes | none |
 | 9 | Gán vai trò | Primary button, bottom right of the dialog (one primary per screen) | Primary button in the fixed bottom bar (`44px+` tall, `colour/primary`) | Saves the chosen role for the account | Yes | Disabled while the role list is loading |
@@ -102,7 +102,7 @@ Which elements appear in which state:
 |---|---|---|
 | SR-001 | Only a signed-in Admin can open this screen. The API Server checks the session token and the role on every request; any other role is sent back to the home screen of its role with the access-denied message. | FR-06-03, BR-13 |
 | SR-002 | The new role replaces the current role and all of its permissions (one role per account). The information banner (#7) is always visible so the Admin sees the consequence before saving. | FR-06-02, BR-14, BR-15 |
-| SR-003 | The list of roles (#6) contains only the roles the signed-in Admin may assign. A role outside this scope is refused by the API Server even if it is sent, and the Admin sees the S5 message in #10. | FR-06-02, AD-UC-12 S5 |
+| SR-003 | The API Server accepts only roles inside the Admin's permitted scope. Người nhà, or any new role for a Người nhà account, is always outside it and is refused with the S5 message in #10, even though it is listed. | FR-06-02, BR-14, BR-17, AD-UC-12 S5 |
 | SR-004 | Name, username and phone (#4) are read-only here. They are changed on S-F06-02 (Create or edit account), and the role is changed only on this screen. | FR-06-06, `ui-conventions.md` §5 |
 | SR-005 | A role is saved only when the Admin selects "Gán vai trò" (#9). Hủy, `[x]`, Back and Esc never save. | FR-06-02 |
 | SR-006 | Phone numbers follow the `4.3.3` dot format (`0905.112.233`). | `ui-conventions.md` §2 |
@@ -128,7 +128,7 @@ Which elements appear in which state:
 |---|---|---|---|
 | 1 | [NEEDS CLARIFICATION: Can the Admin choose the role tagged "Hiện tại" again?] | No | Closed. The current role cannot be chosen (disabled), as drawn. |
 | 2 | [NEEDS CLARIFICATION: Which roles may an Admin assign (is Admin itself in the list)?] | No | Open. Default: the list shows the four staff and family roles (Lễ tân, Điều dưỡng, Người nhà, Ban giám đốc), as in the mockups, per BR-14 and BR-15. |
-| 3 | [NEEDS CLARIFICATION: Changing a family account to another role: what happens to its linked residents?] | No | Open. Default: links stay stored, not shown on this screen, and are ignored for the new role. |
+| 3 | [NEEDS CLARIFICATION: Changing a family account to another role: what happens to its linked residents?] | No | Closed. Default: a Resident's family account cannot change role, so its links never meet another role. |
 
 ---
 
