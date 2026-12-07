@@ -84,7 +84,7 @@ Reading notes:
 | s1 | Action | Store alert (with resident, severity, location and time) | FR-03-01 |
 | o1 | Object node | Alert [New] | FR-03-01 (state value) |
 | s2 | Action | Notify nurses (online nurses on web, newest first), count 1 | FR-03-02 |
-| t1 | Time event | 1 min after notice | FR-03-04, BR-03-06 |
+| t1 | Time event | 1 min after notice | FR-03-04, BR-10 |
 | d1 | Decision | A nurse acknowledged? | FR-03-03, FR-03-04 |
 | s4 | Action | Record acknowledgement (and show nurse name) | FR-03-03 |
 | o2 | Object node | Alert [Acknowledged] | FR-03-03 (state value) |
