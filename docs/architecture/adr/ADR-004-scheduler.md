@@ -17,4 +17,4 @@ that are due and wakes the API Server, which escalates or records the failure.
 **Consequences.** The wait is stored in the database, so a restart does not lose a running alert.
 The wait length (1 minute) and the maximum number of notices (3) are fixed in the system settings
 in this release; the Admin cannot change them. Timed behaviour needs its own use case (see the Inputs check in
-[activity-index](../activity/activity-index.md)).
+[activity-index](../../activity/activity-index.md)).
