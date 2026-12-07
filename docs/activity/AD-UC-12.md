@@ -14,7 +14,7 @@
 | Failure end state | No role is changed; the Admin is told why (not enough permission, or the request is outside the permitted scope). |
 | FRs covered | FR-06-02, FR-06-03, FR-06-08 |
 | Business rules applied | BR-13, BR-14, BR-15 |
-| Version / status | v0.2  |
+| Version / status | v0.2 · Done |
 | Author | Le Thi Thuy Linh |
 
 ## 1. Diagram
