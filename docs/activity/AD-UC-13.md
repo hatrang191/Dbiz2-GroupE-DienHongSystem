@@ -99,8 +99,8 @@ One row per outgoing branch of every decision. DBIZ3 turns each row into at leas
 | :---- | :---- | :---- | :---- |
 | D1 \[No\] | Admin account whose role has no permission to monitor radar status | it requests the radar status | no radar status is shown, the request is rejected with an insufficient-permission message, and the Radar status is in state Rejected |
 | D1 \[Yes\] → D2 \[No\] | the Admin has permission, and the Radar Gateway cannot be reached | the Admin requests the radar status | the message that the status cannot be shown is displayed, no old status is shown as current, and the Radar status is in state Unavailable |
-| D1 \[Yes\] → D2 \[Yes\] → D3 \[Yes\] | the Admin has permission, the radar in room 101 sent data a few seconds ago, and the radar in room 102 sent no data for longer than the Offline limit | the Admin requests the radar status | both radars are shown with their status and last data time, the radar in room 102 is highlighted as Offline, and the Radar status is in state Displayed |
-| D1 \[Yes\] → D2 \[Yes\] → D3 \[No\] | the Admin has permission and both registered radars sent data within the Offline limit | the Admin requests the radar status | both radars are shown with status Online and last data time, no radar is highlighted, and the Radar status is in state Displayed |
+| D1 \[Yes\] → D2 \[Yes\] → D3 \[Yes\] | the Admin has permission, the radar in room 101 answered the last connection check a minute ago, and the radar in room 102 has not answered any connection check for more than 5 minutes | the Admin requests the radar status | both radars are shown with their status and last data time, the radar in room 102 is highlighted as Offline, and the Radar status is in state Displayed |
+| D1 \[Yes\] → D2 \[Yes\] → D3 \[No\] | the Admin has permission and both registered radars answered a connection check within the last 5 minutes, even if one of them sent no data today | the Admin requests the radar status | both radars are shown with status Online and last data time, no radar is highlighted, and the Radar status is in state Displayed |
 
 ## 4. Object states used
 
@@ -121,7 +121,7 @@ Filled in during Lesson 8, from the Screen List.
 
 | #   | Question                                                                                                                       | Blocking? | Default applied                                                             |
 | :-- | :----------------------------------------------------------------------------------------------------------------------------- | :-------- | :-------------------------------------------------------------------------- |
-| 1   | [NEEDS CLARIFICATION: after how long without data is a radar Offline?]                                                         | No        | 5 minutes. This value is an assumption; check it against the Radar Gateway. |
+| 1   | [NEEDS CLARIFICATION: after how long without a successful connection check is a radar Offline?]                                                         | No        | 5 minutes without a successful connection check, whatever data the radar sent |
 | 2   | [NEEDS CLARIFICATION: does the status refresh automatically while the Admin watches?]                                          | No        | No. The status is current when the Admin requests it or reloads the screen. |
 | 3   | [NEEDS CLARIFICATION: is the Admin notified when a radar goes Offline?]                                                        | No        | No. This use case only shows the status.                                    |
 | 4   | [NEEDS CLARIFICATION: should "no radar registered" and "Radar Gateway cannot be reached" be reported with different messages?] | No        | No. Both end at S4 with one message.                                        |
