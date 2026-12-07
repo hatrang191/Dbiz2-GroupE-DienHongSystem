@@ -14,7 +14,7 @@
 | Failure end state(s) | No profile is saved while the details are invalid; the receptionist sees the validation errors and can correct them. |
 | FRs covered | FR-01-01 |
 | Business rules applied | BR-01-01, BR-01-02 |
-| Version / status | v0.1 · Draft |
+| Version / status | v0.1 · Done |
 | Author | Lê Hà Thanh |
 
 1\. Diagram
