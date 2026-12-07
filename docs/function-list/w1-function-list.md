@@ -107,7 +107,7 @@ Sources swept, one diagram per pass: [Use Case](../use-case/use-case-diagram.md)
 | FR-06-07-BE | FR-06-07 | BE | API: deactivate account and end sessions | S | 4 | Yes | No |
 | FR-06-08-BE | FR-06-08 | BE | Write audit entry on account and role changes | S | 4 | Yes | Yes |
 | FR-06-09-FE | FR-06-09 | FE | Screen: radar status list | S | 4 | Yes | No |
-| FR-06-09-BE | FR-06-09 | BE | Work out each radar's Online/Offline status from the time of its last successful check or data (Offline after 5 minutes without a response); mark the status unavailable when it cannot be obtained (FR-06-11) | S | 4 | Yes | No |
+| FR-06-09-BE | FR-06-09 | BE | Work out each radar's Online/Offline status from the time of its last successful connection check (Offline after 5 minutes without a successful check); mark the status unavailable when it cannot be obtained (FR-06-11) | S | 4 | Yes | No |
 | FR-06-09-INT | FR-06-09 | INT | Gateway/server actively checks each radar's connection at a fixed interval and records the time of the last successful check and of the last data received | S | 4 | Yes | No |
 | FR-06-10-FE | FR-06-10 | FE | Highlight offline radars | S | 4 | Yes | No |
 | FR-06-11-FE | FR-06-11 | FE | Show status-unavailable message | S | 4 | Yes | No |
