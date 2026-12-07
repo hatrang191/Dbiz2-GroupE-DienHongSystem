@@ -7,7 +7,7 @@
 | Actor | Residents' Family |
 | Priority | Must |
 | Feature | F-04 Family Communication |
-| Activity diagrams | AD-UC-08 (actions "Verify access and show the linked residents", "Select one of the residents listed", "Read the current condition", "Read that no residents are linked to the account", "Read that no condition has been recorded yet") |
+| Activity diagrams | AD-UC-08 (actions "Select one of the residents listed on the home screen", "Read the current condition", "Read that no condition has been recorded yet"; system action "Read the residents linked to the account and show only them on the home screen") |
 | Layouts | Desktop (`768px` and wider, drawn at 1280px, exported 1x) and Mobile (`360–767px`, drawn at 360px, exported 3x = 1080px) |
 | Mockup images | Section 2 (4 states × 2 layouts, each with a numbered version) |
 | Figma frame | not used (drawn as an HTML wireframe) |
@@ -67,7 +67,7 @@ Which elements appear in which state:
 |---|---|
 | Default | 1–11 (desktop); 1–4, 6–11 (mobile) |
 | Empty | 1–8, 12 (desktop); 1–4, 6–8, 12 (mobile) |
-| Loading | 1–9 (desktop); 1–4, 6–9 (mobile); #9 is a skeleton |
+| Loading | 1–9 (desktop); 1–4, 6–9 (mobile); #8 and #9 are skeletons |
 | Error | 1–8, 12, 13 (desktop); 1–4, 6–8, 12, 13 (mobile) |
 
 (On mobile, 5 never appears; 2 is the bottom tab bar, 3 the avatar button and 4 the active tab.)
@@ -78,7 +78,7 @@ Which elements appear in which state:
 |---|---|---|
 | Default | Resident chips and the condition card of the selected resident. Desktop: sidebar shell with a centred `600px` page card. Mobile: app bar, full-width card and bottom tab bar. | The linked residents listed and the latest condition of the selected resident retrieved (FR-04-01, FR-04-02) |
 | Empty (no condition recorded) | Chips stay; an information banner (`colour/info-bg`) replaces the condition card. Desktop: inside the page card. Mobile: full width above the tab bar area. | No condition recorded for the selected resident (FR-04-02) |
-| Loading | Chips stay; a skeleton card (`colour/surface-secondary`) replaces the condition card, in the same position on each layout. | Condition being fetched, also after choosing another resident |
+| Loading | The label "Xem tình trạng của" stays. When the app opens, the resident chips (#8) and the condition card (#9) are both skeletons (`colour/surface-secondary`) in the same positions as the real elements, because the linked residents are read from the server first (FR-04-01). After choosing another resident, the chips are already known and stay; only the condition card is a skeleton. | App opened (the linked residents are read, then the first one is selected and its condition fetched), or another resident chosen |
 | Error | Chips stay; a warning banner (`colour/warning-bg`) with "Tải lại" replaces the card (desktop: button at the right; mobile: button below the message). No value is shown as current. A refused condition request (FR-04-01) is not an Error: the screen reloads as on opening (SR-007). | The fetch request fails |
 | Success / confirmation | Not applicable: this screen only reads data. | — |
 
