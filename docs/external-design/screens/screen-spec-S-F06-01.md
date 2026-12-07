@@ -164,7 +164,7 @@ Which elements appear in which state:
 | #   | Question                                                                                                                                       | Blocking? | Status                                                                                                                                                                              |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Can the Admin reactivate an Inactive account?                                                                                                  | No.       | Open. Default (AD-UC-11 open question 5): no; the Admin creates a new account with a new username, and the old username stays reserved.                                             |
-| 2   | May an Admin deactivate their own account or the last active Admin?                                                                            | Yes.      | Clossed. Default: Not their own account, and the API Server refuses to deactivate the last active Admin; another Admin's account may be deactivated. |
+| 2   | May an Admin deactivate their own account or the last active Admin?                                                                            | Yes.      | Closed. Default: Not their own account, and the API Server refuses to deactivate the last active Admin; another Admin's account may be deactivated. |
 
 
 ---
