@@ -14,7 +14,7 @@
 | Failure end state      | No radar status is shown; the Admin is told why (no permission, or the status cannot be obtained).                                                                              |
 | FRs covered            | FR-06-03, FR-06-09, FR-06-10, FR-06-11                                                                                                                                          |
 | Business rules applied | BR-13                                                                                                                                                                                |
-| Version / status       | v0.1                                                                                                                                                                    |
+| Version / status       | v0.1  · Done                                                                                                                                                                  |
 | Author                 | Le Thi Thuy Linh                                                                                                                                                                |
 
 ## 1. Diagram
