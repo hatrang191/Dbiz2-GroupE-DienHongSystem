@@ -98,7 +98,7 @@ Filled in during Lesson 8, from the Screen List.
 | :---- | :---- | :---- | :---- |
 | 1 | \[NEEDS CLARIFICATION: which fields are required, and what makes a detail invalid? FR-01-01 does not list the rules.\] | Yes | Tests use "full name left empty" as the invalid case until the client gives the field list. |
 | 2 | \[NEEDS CLARIFICATION: where is the resident's room (and so their radar) linked to the profile? Receive Alert needs it.\] | No | Not part of UC-01. |
-| 3 | \[NEEDS CLARIFICATION: who links family accounts to the resident? FR-03-03 and FR-04-01 need the link.\] | No | Done in Set up accounts (UC-10), not here. |
+| 3 | \[NEEDS CLARIFICATION: who links family accounts to the resident? FR-03-09 and FR-04-01 need the link.\] | No | Done in Set up accounts (UC-11), not here. |
 | 4 | \[NEEDS CLARIFICATION: there is no sign-in use case, so the precondition "signed in" points at nothing.\] | No | Kept as a precondition; replace with a call step once a sign-in use case exists. |
 
 ## 7\. Verification log
