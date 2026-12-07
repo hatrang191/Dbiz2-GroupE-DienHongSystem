@@ -342,6 +342,7 @@ kept from v1, so a mistyped field never looks like an emergency. Pink never mark
 | Invalid account details (FR-06-04) | field + what to do | "Enter the username." / "Enter a 10-digit phone number." / "Enter the password." / "Choose a role." |
 | Field that cannot change when editing (FR-06-06) | hint under the field | "The username cannot be changed." / "Change the role on the Assign role screen." |
 | Loading | what is happening, with "…" | "Loading period …", "Loading the account list…", "Loading the roles you may assign…", "Getting the radar status…" |
+| Own account cannot be deactivated (BR-16) | what happened | "You cannot deactivate your own account." |
 | Last Admin cannot be deactivated (BR-16) | what happened | "You cannot deactivate the last active Admin." |
 ## 6. Accessibility minimums
 
