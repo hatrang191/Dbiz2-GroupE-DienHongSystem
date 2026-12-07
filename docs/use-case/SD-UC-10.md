@@ -2,8 +2,7 @@
 
 Analysis level: how the parts of the Dien Hong System talk to each other when a member of the
 Board of Directors views the report of a period. The lifelines are the elements of the
-[physical design](../architecture/architecture.md). The BOD member's choice of period is shown in
-the activity diagram for UC-10, not here.
+[physical design](../architecture/architecture.md). 
 
 | Field | Value |
 |---|---|
