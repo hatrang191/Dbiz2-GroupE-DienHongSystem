@@ -62,9 +62,9 @@ sequenceDiagram
     W->>S: deactivate account(account ID)
     S->>D: read the role of the account and the number of Active Admin accounts
     D-->>S: role, number of Active Admins
-    alt account is the last Active Admin (FR-06-07)
-      S-->>W: rejected: last Active Admin, nothing saved, no log entry
-    else account is not the last Active Admin
+    alt account is the Admin's own account or the last Active Admin (FR-06-07)
+      S-->>W: rejected: own account or last Active Admin, nothing saved, no log entry
+    else another Admin's or a non-Admin account, not the last Active Admin
       Note over S,D: one transaction: status, sessions and log entry are saved together or not at all
       S->>D: set account to Inactive, keep account data and history
       S->>D: end every open session of the account
@@ -87,4 +87,4 @@ Notes:
   does not check the status again.
 - After deactivation, FR-06-07 makes the system reject any later sign-in or request made with the account, so those checks are not repeated here.
 - Changing the role of an existing account is UC-12 (FR-06-02), not UC-11.
-- The Web App never offers the Admin's own account for deactivation (AD-UC-11 A5); the API Server still refuses the last Active Admin (BR-16).
+- The Web App never offers the Admin's own account for deactivation (AD-UC-11 A5); the API Server still refuses the own account and the last Active Admin (BR-16).
