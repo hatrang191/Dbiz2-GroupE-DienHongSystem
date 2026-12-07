@@ -35,7 +35,7 @@ sequenceDiagram
       W-->>A: message that the status cannot be shown, no old status
     else Radar Gateway answers
       G-->>S: last successful check and last data of each radar
-      S->>S: set each radar Offline if no response for more than 5 minutes, otherwise Online (FR-06-09)
+      S->>S: set each radar Offline if it has not answered a connection check for more than 5 minutes, otherwise Online (FR-06-09)
       S-->>W: every registered radar with status and time of last data
       W-->>A: show each radar with its status and time of last data (FR-06-09)
       opt at least one radar is Offline (FR-06-10)
@@ -49,7 +49,7 @@ The `alt` fragments here are outcomes decided inside the system (no radar regist
 
 Notes:
 - UC-13 only reads. No data is changed and no action log entry is written by this diagram.
-- A radar only sends abnormal events (UC-06), so a quiet radar may have no recent data. For this reason Online or Offline is worked out from the time of the last successful check or data, whichever is later, and the time of the last data is only shown to the Admin.
+- A radar only sends abnormal events (UC-06), so a quiet radar may have no recent data. For this reason Online or Offline is worked out only from the time of the last successful check; the time of the last data is only shown to the Admin.
 - The 5-minute limit comes from the W1 row FR-06-09-BE and is still an assumption.
 - The highlight is drawn by the Web App (FR-06-10-FE) from the status the API Server sends.
 - "No radar registered" and "Radar Gateway cannot be reached" end with the same message, so they appear as two branches with the same last message.
