@@ -111,7 +111,7 @@ These results are conditional on the assumptions. In particular, time saved is t
 ## 7. Limitations and items to validate
 
 1. The operating scale (60 residents and 15 nurses) is a planning assumption supplied for this model; confirm it against the actual care facility.
-2. The staff time value of 50,000 VND/hour is an assumed blended value, not a verified payroll rate.
+2. The staff time value of 50.000 VND/hour is an assumed blended value, not a verified payroll rate.
 3. The time savings (15 minutes per resident per week; 5 shared staff hours per week for Must; 3.3 hours for Should; 1.1 hours for Could) are team estimates and should be checked with staff.
 4. Annual running costs (12–15 million VND depending on scope) are allowances for hosting, database, backups, notifications, maintenance and support. They are not supplier quotations.
 5. The 10% discount rate, four-year horizon and adoption ramp-up are project-specific modelling assumptions, not values stated in W2. Replace them if the lecturer supplies required class parameters.
