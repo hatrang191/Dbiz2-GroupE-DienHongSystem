@@ -5,8 +5,7 @@ dangerous and the Residents' Family must be told, and again when that alert is c
 lifelines are the elements of the [physical design](../architecture/architecture.md). This is the
 family side only; the nurse side of the same alert is [SD-UC-06](SD-UC-06.md), and the two meet
 through the state of the `Alert` (New, Closed), as in the activity diagram
-[AD-UC-07](../activity/AD-UC-07.md). Business rules: BR-03-01 to BR-03-05,
-BR-03-07.
+[AD-UC-07](../activity/AD-UC-07.md).
 
 | Field | Value |
 |---|---|
@@ -29,17 +28,17 @@ sequenceDiagram
   GW->>API: Abnormal event (radar, room, event type, severity, time)
   API->>DB: Save Alert [New] (FR-03-01, details in SD-UC-06)
   DB-->>API: Alert saved
-  API->>API: Check severity, dangerous when High (BR-03-01)
+  API->>API: Check severity, dangerous when High 
 
   alt Not dangerous
-    Note over API: No first notice, so no closed notice later (BR-03-02, BR-03-03)
+    Note over API: No first notice, so no closed notice later 
   else Severity dangerous
     API->>DB: Read family accounts linked to the resident
     DB-->>API: Linked family accounts
-    alt No linked family member (BR-03-04)
+    alt No linked family member 
       API->>API: Skip push (FR-03-11)
     else Has linked family member
-      loop For each linked family account (BR-03-07)
+      loop For each linked family account 
         API->>NS: Send first notice: resident and time (FR-03-09)
         NS->>BP: Push notice
         BP-->>NS: Push result
@@ -64,7 +63,7 @@ sequenceDiagram
   Note over API,DB: Later, a Nurse closes the alert in SD-UC-06: Alert [Closed] with outcome (FR-03-06)
   API->>DB: Read Family notices [First sent] of this alert
   DB-->>API: Family notices
-  opt At least one Family notice is First sent (BR-03-03)
+  opt At least one Family notice is First sent 
     loop For each family account whose notice is First sent
       API->>NS: Send closed notice with the outcome (FR-03-10)
       NS->>BP: Push notice
