@@ -42,8 +42,8 @@ swimlane-beta TB
     S3("S3: Create and save new account, with its resident links for a family account [FR-06-01, FR-06-05]")
     S5("S5: Save the changed information and resident links [FR-06-06, FR-06-05]")
     S7("S7: Deactivate account [FR-06-07]")
-    D7{"D7: Is it the last Active Admin? [FR-06-07]"}
-    S8("S8: Refuse the deactivation [FR-06-07, BR-16]")
+    D7{"D7: Is it the Admin's own account<br>or the last Active Admin? [FR-06-07]"}
+    S8("S8: Refuse the deactivation: own account or last Active Admin [FR-06-07, BR-16]")
     M2{" "}
     S6("S6: Record the action in the action log [FR-06-08]")
     S4("S4: Confirm that the operation is complete [FR-06-01, FR-06-06, FR-06-07]")
@@ -83,6 +83,7 @@ Reading notes:
 - Edit and deactivate only offer `Active` accounts (A4, A5). Edit never changes the role: a role change is UC-12.
 - A deactivated account is never deleted, so its data and log entries stay linked to the person for UC-14.
 - This diagram has no parallel behaviour, so it has no fork and no join.
+- D7 repeats on the server the check that A5 already makes on the screen (own account). 
 
 ## 2. Node trace
 
@@ -106,6 +107,8 @@ Reading notes:
 | O1   | Object node | Account [Active]                                                                                                              | FR-06-01 (state value)                 |
 | S5   | Action      | Save the changed information                                                                                                  | FR-06-06                               |
 | S7   | Action      | Deactivate account and end its sessions                                                                                       | FR-06-07                               |
+| D7 | Decision | Is it the Admin's own account or the last Active Admin?                                                                             | FR-06-07, BR-16                       |
+| S8 | Action   | Refuse the deactivation: own account or last Active Admin                                                                           | FR-06-07, BR-16                       |
 | O2   | Object node | Account [Inactive]                                                                                                            | FR-06-07 (state value)                 |
 | M2   | Merge       | (no text)                                                                                                                     | n/a                                    |
 | S6   | Action      | Record the action in the action log                                                                                           | FR-06-08                               |
@@ -137,7 +140,8 @@ One row per outgoing branch of every decision. DBIZ3 turns each row into at leas
 | D4 \[Edit\] → D2 \[No\] → D3 \[Yes\] → A3 → M1 → D2 | the Admin clears the name of "nurse03" and submits | the Admin chooses to continue and enters the name "Lê Thị Hoa" | the error "Enter the full name." is reported and nothing is saved; the corrected submission goes from A3 through M1 back to D2, is validated again and is then saved |
 | D1 [Yes] → D4 [Deactivate] → D6 [Yes]                                     | the active account "nurse03" belongs to a Nurse who left, and has one open session                                                                       | the Admin deactivates the account                                     | the Account is in state Inactive, the open session is ended, a later sign-in or request with "nurse03" is rejected, the account data and history are kept, the action is recorded, and a confirmation is shown        |
 | D4 [Deactivate] → D6 [No]                                     | the active account “nurse03” has one open session                                                                       | the Admin selects it for deactivation and does not confirm                                     | the account stays Active, the session stays open, nothing is recorded in the action log, and the flow ends        |
-| D6 [Yes] → D7 [Yes] | "admin01" is the only Active Admin | another Admin selects it and confirms | the deactivation is refused, the account stays Active, nothing is logged |
+| D6 [Yes] → D7 [Yes] | "admin01" is signed in; a request to deactivate "admin01" reaches the API Server directly, not through A5 | the request is sent | the deactivation is refused, the account stays Active, nothing is logged |
+| D6 [Yes] → D7 [No] | two Active Admins, "admin01" signed in | "admin01" deactivates "admin02" | "admin02" is Inactive, its sessions end, the action is logged |
 
 ## 4. Object states used
 
@@ -169,7 +173,7 @@ Filled in during Lesson 8, from the Screen List.
 | 5   | [NEEDS CLARIFICATION: can the Admin reactivate an Inactive account?]                                              | No        | No. If the person returns, the Admin creates a new account with a new identifier.                    |
 | 6   | [NEEDS CLARIFICATION: can an edit change the residents linked to a family account?]                               | No        | Yes. On edit, the Admin can add or remove residents linked to a Residents' Family account; at least one resident must stay linked (FR-06-04). The role is still changed only in UC-12.                                                                                |
 | 7   | [NEEDS CLARIFICATION: can the Admin edit an Inactive account?]                                                    | No        | No. Only Active accounts are offered in A4 and A5.                                                   |
-| 8 | [NEEDS CLARIFICATION: may an Admin deactivate their own account or the last Active Admin?] | No | No. A5 never offers the Admin's own account; the system refuses the last Active Admin (BR-16). |
+| 8 | [NEEDS CLARIFICATION: may an Admin deactivate their own account or the last Active Admin?] | No | No. A5 never offers the Admin's own account; the system also refuses the own account and the last Active Admin. |
 
 ## 7. Verification log
 
