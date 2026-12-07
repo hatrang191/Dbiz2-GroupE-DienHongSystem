@@ -30,7 +30,7 @@ sequenceDiagram
   DB-->>API: Link found or not found
 
   alt Link valid
-    API->>DB: Read the most recent Resident Condition Record of the resident (FR-04-02, BR-04)
+    API->>DB: Read the most recent Resident Condition Record of the resident (FR-04-02)
     DB-->>API: Latest record or none
 
     alt Condition recorded
