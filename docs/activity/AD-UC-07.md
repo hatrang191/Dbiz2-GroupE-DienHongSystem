@@ -15,7 +15,7 @@
 | FRs covered | `FR-03-09, FR-03-10, FR-03-11` |
 | Left out for now | none |
 | Business rules applied | `BR-05`, `BR-06`, `BR-07`, `BR-08`, `BR-09`, `BR-11` |
-| Version / status | v1.3 |
+| Version / status | v1.3 · Done |
 | Author | Nguyen Ha Linh Trang |
 
 ## 1. Diagram
